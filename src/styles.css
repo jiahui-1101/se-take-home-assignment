@@ -17,6 +17,7 @@
   color: var(--ink);
   background: var(--page);
   font-family: 'Inter Variable', 'Segoe UI', sans-serif;
+  -webkit-text-size-adjust: 100%; /* Keeps text the same size when a phone is turned sideways. */
 }
 
 * {
@@ -50,6 +51,7 @@ input {
 
 button {
   cursor: pointer;
+  touch-action: manipulation; /* Tapping "+ Bot" quickly must not zoom the page. */
 }
 
 button:disabled {
@@ -100,27 +102,15 @@ button:disabled {
   color: var(--ink);
 }
 
-.button--primary:hover:not(:disabled) {
-  background: #eeb600;
-}
-
 .button--light {
   background: #fff;
   color: var(--ink);
-}
-
-.button--light:hover {
-  background: #ecece8;
 }
 
 .button--outline {
   border-color: #8d857e;
   background: rgb(29 23 19 / 0.8); /* Stays readable where it covers a photo. */
   color: #fff;
-}
-
-.button--outline:hover:not(:disabled) {
-  background: #3b332e;
 }
 
 .icon-button {
@@ -343,11 +333,6 @@ button:disabled {
   font-weight: 600;
 }
 
-.demo-accounts button:hover {
-  border-color: #b58600;
-  background: #fffaea;
-}
-
 .demo-accounts svg {
   color: var(--yellow-text);
 }
@@ -435,10 +420,6 @@ button:disabled {
   color: #4d5256;
   font-size: 14px;
   font-weight: 600;
-}
-
-.nav-link:hover {
-  background: #f3f3f0;
 }
 
 .nav-link[aria-current] {
@@ -656,10 +637,6 @@ button:disabled {
   background: #fff;
 }
 
-.stepper button:hover {
-  background: #f3f3f0;
-}
-
 .cart .stepper span {
   min-width: 26px;
   color: var(--ink);
@@ -752,6 +729,14 @@ button:disabled {
   margin-top: 5px;
   font-size: 13px;
   white-space: nowrap;
+}
+
+/* Bigger buttons for fingers. */
+@media (pointer: coarse) {
+  .stepper button {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 @media (max-width: 1000px) {
@@ -1074,11 +1059,29 @@ button:disabled {
   }
 }
 
-/* Small screens ---------------------------------------------------------- */
+/* Mouse hover ------------------------------------------------------------ */
 
-@media (max-width: 900px) {
-  .stepper button {
-    width: 44px;
-    height: 44px;
+/* Only for a mouse. On a touch screen the colour would stay on after a tap. */
+@media (hover: hover) {
+  .button--primary:hover:not(:disabled) {
+    background: #eeb600;
+  }
+
+  .button--light:hover {
+    background: #ecece8;
+  }
+
+  .button--outline:hover:not(:disabled) {
+    background: #3b332e;
+  }
+
+  .demo-accounts button:hover {
+    border-color: #b58600;
+    background: #fffaea;
+  }
+
+  .nav-link:not([aria-current]):hover,
+  .stepper button:hover {
+    background: var(--page);
   }
 }
