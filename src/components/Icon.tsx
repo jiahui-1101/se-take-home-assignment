@@ -22,6 +22,7 @@ const PATHS = {
   menu: <path d="M5 3v6a2.5 2.5 0 0 0 5 0V3M7.5 3v18M17 21v-7h-3c0-6 1-10 3-11z" />,
   minus: <path d="M5 12h14" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  receipt: <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" />,
   signOut: <path d="M14 4H6v16h8M10 12h11M17 8l4 4-4 4" />,
   user: (
     <>

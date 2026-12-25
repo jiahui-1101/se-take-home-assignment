@@ -76,6 +76,23 @@ describe('ordering from the menu', () => {
   });
 });
 
+describe('following an order', () => {
+  it('shows customers only their own orders, with their place in the queue', () => {
+    click('VIP member', 'Add Iced Latte', 'Place VIP order', 'Sign out');
+    click('Customer', 'Add Apple Pie', 'Place order');
+    expect(ordersIn('PENDING')).toEqual(['Order #1002']);
+    expect(screen.getByText('1 ahead')).toBeTruthy();
+  });
+
+  it('moves it from COOKING to COMPLETE after 10 seconds', () => {
+    click('Manager', '+ Bot', 'Sign out');
+    click('Customer', 'Add Apple Pie', 'Place order');
+    expect(ordersIn('COOKING')).toEqual(['Order #1001']);
+    waitSeconds(10);
+    expect(ordersIn('COMPLETE')).toEqual(['Order #1001']);
+  });
+});
+
 describe('running the kitchen', () => {
   beforeEach(() => click('Manager'));
 

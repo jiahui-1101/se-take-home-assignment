@@ -657,6 +657,15 @@ button:disabled {
   gap: 10px;
 }
 
+.notice {
+  padding: 14px 16px;
+  border: 1px solid #ecd68f;
+  border-radius: 12px;
+  background: #fff7dc;
+  color: #5e4400;
+  font-size: 14px;
+}
+
 .board {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));

@@ -7,6 +7,7 @@ import { type Page, PAGES } from './navigation';
 import { type Action, initialState, type OrderType, reducer } from './orderController';
 import { KitchenPage } from './pages/KitchenPage';
 import { MenuPage } from './pages/MenuPage';
+import { MyOrdersPage } from './pages/MyOrdersPage';
 import { SignInPage } from './pages/SignInPage';
 
 export function App() {
@@ -33,7 +34,7 @@ export function App() {
     const orderType = role === 'VIP' ? 'VIP' : 'NORMAL';
     send({ type: 'ADD_ORDER', orderType, items: cart, customer: name });
     setCart([]);
-    if (role === 'MANAGER') setPage('kitchen');
+    setPage(role === 'MANAGER' ? 'kitchen' : 'orders');
   }
 
   /** The manager's quick order buttons take one item, a different one each time. */
@@ -62,6 +63,7 @@ export function App() {
               onPlaceOrder={() => placeOrder(account)}
             />
           )}
+          {page === 'orders' && <MyOrdersPage account={account} kitchen={kitchen} />}
           {page === 'kitchen' && (
             <KitchenPage
               kitchen={kitchen}

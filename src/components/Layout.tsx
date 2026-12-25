@@ -6,6 +6,7 @@ import { Logo } from './Logo';
 
 const LINKS: Record<Page, { label: string; icon: IconName }> = {
   menu: { label: 'Menu', icon: 'menu' },
+  orders: { label: 'My orders', icon: 'receipt' },
   kitchen: { label: 'Kitchen', icon: 'board' },
 };
 
