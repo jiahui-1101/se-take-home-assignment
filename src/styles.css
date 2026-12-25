@@ -33,6 +33,11 @@ ul {
   padding: 0;
 }
 
+h1,
+h2 {
+  text-wrap: balance;
+}
+
 ul {
   list-style: none;
 }
@@ -641,7 +646,7 @@ button:disabled {
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -685,7 +690,43 @@ button:disabled {
 
 .menu-item p {
   margin-top: 5px;
-  font-size: 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .menu-grid {
+    gap: 10px;
+  }
+
+  .menu-item {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    min-height: 250px;
+    padding: 12px;
+  }
+
+  .menu-item::before {
+    background: linear-gradient(0deg, rgb(12 9 7 / 0.95) 18%, rgb(12 9 7 / 0.7) 48%, transparent 80%);
+  }
+}
+
+@media (max-width: 640px) {
+  .categories {
+    gap: 6px;
+  }
+
+  .categories button {
+    flex: auto;
+    min-width: 44px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Kitchen and My orders -------------------------------------------------- */
@@ -958,20 +999,5 @@ button:disabled {
   .stepper button {
     width: 44px;
     height: 44px;
-  }
-}
-
-@media (max-width: 560px) {
-  .menu-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .menu-item {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-end;
-    min-height: 250px;
-    padding: 12px;
   }
 }
