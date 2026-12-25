@@ -177,6 +177,11 @@ button:disabled {
 
 /* Sign in ---------------------------------------------------------------- */
 
+/* The strips that iPhones show around the page when it is pulled down or turned sideways. */
+:root:has(.sign-in) {
+  background: #15100b;
+}
+
 .sign-in {
   position: relative;
   isolation: isolate;
@@ -184,7 +189,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: 56px 60px;
   background: #15100b;
   color: #fff;
@@ -330,6 +335,7 @@ button:disabled {
   justify-content: center;
   gap: 5px;
   min-height: 66px;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fff;
@@ -344,6 +350,47 @@ button:disabled {
 
 .demo-accounts svg {
   color: var(--yellow-text);
+}
+
+@media (max-width: 1000px) {
+  .sign-in {
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    padding: 28px 16px;
+  }
+
+  .sign-in::before {
+    background: rgb(14 10 7 / 0.55);
+  }
+
+  .sign-in__story,
+  .sign-in__card {
+    align-self: center;
+    flex: none;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .sign-in__story > div:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .sign-in__card {
+    padding: 26px 20px;
+  }
+
+  .demo-accounts {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 359px) {
+  .demo-accounts button {
+    font-size: 12px;
+  }
 }
 
 /* Side menu -------------------------------------------------------------- */
@@ -1030,29 +1077,6 @@ button:disabled {
 /* Small screens ---------------------------------------------------------- */
 
 @media (max-width: 900px) {
-  .sign-in {
-    flex-direction: column;
-    justify-content: center;
-    padding: 28px 20px;
-  }
-
-  .sign-in__story {
-    align-self: center;
-    width: 100%;
-    max-width: 440px;
-  }
-
-  .sign-in__story > div:last-child {
-    display: none;
-  }
-
-  .sign-in__card {
-    flex: none;
-    width: 100%;
-    max-width: 440px;
-    padding: 28px 24px;
-  }
-
   .stepper button {
     width: 44px;
     height: 44px;
