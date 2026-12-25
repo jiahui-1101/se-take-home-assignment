@@ -1,15 +1,17 @@
 import { useState } from 'react';
+import type { Account } from '../accounts';
 import { addItem } from '../cart';
 import { CartCard } from '../components/CartCard';
 import { CATEGORIES, type Category, formatPrice, MENU, type OrderLine } from '../menu';
 
 interface Props {
+  account: Account;
   cart: OrderLine[];
   onCartChange: (cart: OrderLine[]) => void;
   onPlaceOrder: () => void;
 }
 
-export function MenuPage({ cart, onCartChange, onPlaceOrder }: Props) {
+export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
   const [category, setCategory] = useState<Category | 'All'>('All');
   const items = MENU.filter((item) => category === 'All' || item.category === category);
 
@@ -17,7 +19,7 @@ export function MenuPage({ cart, onCartChange, onPlaceOrder }: Props) {
     <>
       <header>
         <p className="eyebrow">Menu</p>
-        <h1>What are you having?</h1>
+        <h1>What are you having, {account.name}?</h1>
       </header>
 
       <div className="menu-hero">
@@ -25,7 +27,12 @@ export function MenuPage({ cart, onCartChange, onPlaceOrder }: Props) {
           <p>Cooked by bots</p>
           <h2>10 seconds on the grill.</h2>
         </div>
-        <CartCard cart={cart} onCartChange={onCartChange} onPlaceOrder={onPlaceOrder} />
+        <CartCard
+          cart={cart}
+          isVip={account.role === 'VIP'}
+          onCartChange={onCartChange}
+          onPlaceOrder={onPlaceOrder}
+        />
       </div>
 
       <div className="categories" role="group" aria-label="Categories">

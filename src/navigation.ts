@@ -1,4 +1,10 @@
-export type Page = 'kitchen' | 'menu';
+import type { Role } from './accounts';
 
-/** The pages in the side menu. The first one opens when the app starts. */
-export const PAGES: Page[] = ['kitchen', 'menu'];
+export type Page = 'menu' | 'kitchen';
+
+/** The pages each role can open. The first one opens after signing in. */
+export const PAGES: Record<Role, Page[]> = {
+  CUSTOMER: ['menu'],
+  VIP: ['menu'],
+  MANAGER: ['kitchen', 'menu'],
+};

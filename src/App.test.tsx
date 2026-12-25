@@ -15,6 +15,9 @@ afterEach(() => {
 const click = (...names: string[]) =>
   names.forEach((name) => fireEvent.click(screen.getByRole('button', { name })));
 
+const type = (label: string, value: string) =>
+  fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
 const waitSeconds = (seconds: number) => act(() => vi.advanceTimersByTime(seconds * 1000));
 
 /** The orders shown in one panel, top to bottom, such as ['Order #1001']. */
@@ -29,9 +32,25 @@ const menuItems = () =>
     .getAllByRole('heading')
     .map((name) => name.textContent);
 
+describe('signing in', () => {
+  it('opens the menu for the right username and password', () => {
+    type('Username', 'customer');
+    type('Password', 'demo123');
+    click('Sign in');
+    expect(screen.getByRole('heading', { name: 'What are you having, Ben?' })).toBeTruthy();
+  });
+
+  it('shows an error for a wrong password', () => {
+    type('Username', 'customer');
+    type('Password', 'wrong');
+    click('Sign in');
+    expect(screen.getByRole('alert').textContent).toBe('Username or password is incorrect.');
+  });
+});
+
 describe('browsing the menu', () => {
   it('shows every item, or only the chosen category', () => {
-    click('Menu');
+    click('Customer');
     expect(menuItems()).toHaveLength(8);
     click('Drinks');
     expect(menuItems()).toEqual(['Iced Latte', 'Chocolate Shake']);
@@ -40,16 +59,26 @@ describe('browsing the menu', () => {
 
 describe('ordering from the menu', () => {
   it('sends the cart to the kitchen as one order, then empties it', () => {
-    click('Menu', 'Add Classic Burger', 'Add Golden Fries', 'Add Golden Fries', 'Place order');
+    click('Manager', 'Menu');
+    click('Add Classic Burger', 'Add Golden Fries', 'Add Golden Fries', 'Place order');
     expect(ordersIn('PENDING')).toEqual(['Order #1001']);
     expect(screen.getByText('Classic Burger, 2 × Golden Fries')).toBeTruthy();
 
     click('Menu');
     expect(screen.getByText('0 items')).toBeTruthy();
   });
+
+  it('puts a VIP member ahead of everyone else', () => {
+    click('Customer', 'Add Apple Pie', 'Place order', 'Sign out');
+    click('VIP member', 'Add Iced Latte', 'Place VIP order', 'Sign out');
+    click('Manager');
+    expect(ordersIn('PENDING')).toEqual(['Order #1002 VIP', 'Order #1001']);
+  });
 });
 
 describe('running the kitchen', () => {
+  beforeEach(() => click('Manager'));
+
   it('shows new orders in PENDING, with VIP orders first', () => {
     click('New Normal Order', 'New VIP Order');
     expect(ordersIn('PENDING')).toEqual(['Order #1002 VIP', 'Order #1001']);
@@ -87,12 +116,14 @@ describe('running the kitchen', () => {
     expect(ordersIn('COMPLETE')).toEqual(['Order #1001']);
   });
 
-  it('keeps cooking while another page is open', () => {
+  it('keeps cooking on other pages and after signing out', () => {
     click('New Normal Order', '+ Bot');
     waitSeconds(4);
     click('Menu');
-    waitSeconds(6);
-    click('Kitchen');
+    waitSeconds(3);
+    click('Sign out');
+    waitSeconds(3);
+    click('Manager');
     expect(ordersIn('COMPLETE')).toEqual(['Order #1001']);
   });
 });

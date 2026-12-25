@@ -13,6 +13,8 @@ export interface Order {
   id: number;
   type: OrderType;
   items: OrderLine[];
+  /** Name of the person who placed it. */
+  customer: string;
 }
 
 export interface CompletedOrder extends Order {
@@ -37,7 +39,7 @@ export interface KitchenState {
 }
 
 export type Action =
-  | { type: 'ADD_ORDER'; orderType: OrderType; items: OrderLine[] }
+  | { type: 'ADD_ORDER'; orderType: OrderType; items: OrderLine[]; customer: string }
   | { type: 'ADD_BOT' }
   | { type: 'REMOVE_BOT' }
   | { type: 'COMPLETE_ORDER'; botId: number };
@@ -67,6 +69,7 @@ function applyAction(state: KitchenState, action: TimedAction): KitchenState {
         id: state.nextOrderId,
         type: action.orderType,
         items: action.items,
+        customer: action.customer,
       };
       return {
         ...state,

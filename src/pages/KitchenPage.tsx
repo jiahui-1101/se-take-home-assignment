@@ -41,7 +41,7 @@ export function KitchenPage({ kitchen, onAddOrder, onAddBot, onRemoveBot }: Prop
       <div className="board">
         <OrderPanel title="PENDING" count={pending.length} emptyText="No orders waiting.">
           {pending.map((order) => (
-            <OrderCard key={order.id} order={order} />
+            <OrderCard key={order.id} order={order} aside={order.customer} />
           ))}
         </OrderPanel>
 

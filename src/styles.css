@@ -110,6 +110,17 @@ button:disabled {
   background: rgb(255 255 255 / 0.12);
 }
 
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
 .thumbnail {
   width: 52px;
   height: 52px;
@@ -149,6 +160,177 @@ button:disabled {
 .logo span {
   font-size: 12px;
   opacity: 0.8;
+}
+
+/* Sign in ---------------------------------------------------------------- */
+
+.sign-in {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 100vh;
+  padding: 56px 60px;
+  background: #15100b;
+  color: #fff;
+}
+
+.sign-in__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Puts the burger on the left, clear of the card. */
+}
+
+/* Darkens the photo, so that the white text on it stays readable. */
+.sign-in::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    rgb(14 10 7 / 0.94) 4%,
+    rgb(14 10 7 / 0.5) 34%,
+    rgb(14 10 7 / 0.08) 62%,
+    rgb(14 10 7 / 0.55)
+  );
+}
+
+.sign-in__story {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 540px;
+}
+
+.sign-in__story .eyebrow {
+  color: var(--yellow);
+}
+
+.sign-in__story h2 {
+  margin: 16px 0;
+  font-size: clamp(38px, 4.5vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.sign-in__story p:last-child {
+  max-width: 420px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.sign-in__card {
+  flex: 0 1 440px;
+  padding: 36px 38px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgb(10 7 5 / 0.4);
+}
+
+.sign-in__card h1 {
+  margin: 10px 0 8px;
+  font-size: 42px;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.sign-in__card p:not(.eyebrow, .sign-in__error) {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.sign-in__card form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+}
+
+.sign-in__card label {
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sign-in__error {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #f1c8c0;
+  border-radius: 10px;
+  background: #fff0ed;
+  color: #852722;
+  font-size: 14px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 0 13px;
+  border: 1px solid #cfd3d5;
+  border-radius: 10px;
+  color: var(--muted);
+}
+
+.field:focus-within {
+  border-color: #987000;
+  box-shadow: 0 0 0 3px rgb(255 196 0 / 0.25);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.demo-accounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.demo-accounts p {
+  grid-column: 1 / -1;
+}
+
+.demo-accounts button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 66px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.demo-accounts button:hover {
+  border-color: #b58600;
+  background: #fffaea;
+}
+
+.demo-accounts svg {
+  color: var(--yellow-text);
 }
 
 /* Side menu -------------------------------------------------------------- */
@@ -206,6 +388,26 @@ button:disabled {
 
 .nav-link[aria-current] svg {
   color: var(--yellow);
+}
+
+.sidebar__account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar__account strong {
+  display: block;
+  font-size: 14px;
+}
+
+.sidebar__account span {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .layout main {
@@ -588,6 +790,29 @@ button:disabled {
 /* Small screens ---------------------------------------------------------- */
 
 @media (max-width: 900px) {
+  .sign-in {
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px 20px;
+  }
+
+  .sign-in__story {
+    align-self: center;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .sign-in__story > div:last-child {
+    display: none;
+  }
+
+  .sign-in__card {
+    flex: none;
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 24px;
+  }
+
   .layout {
     grid-template-columns: minmax(0, 1fr);
     padding: 12px;
@@ -606,6 +831,14 @@ button:disabled {
     order: 1;
     flex: 1 0 100%;
     flex-direction: row;
+  }
+
+  .sidebar__account {
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    text-align: right;
   }
 
   .menu-hero {

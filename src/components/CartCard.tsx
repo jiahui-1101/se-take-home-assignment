@@ -4,11 +4,12 @@ import { Icon } from './Icon';
 
 interface Props {
   cart: OrderLine[];
+  isVip: boolean;
   onCartChange: (cart: OrderLine[]) => void;
   onPlaceOrder: () => void;
 }
 
-export function CartCard({ cart, onCartChange, onPlaceOrder }: Props) {
+export function CartCard({ cart, isVip, onCartChange, onPlaceOrder }: Props) {
   const count = countItems(cart);
 
   return (
@@ -54,7 +55,7 @@ export function CartCard({ cart, onCartChange, onPlaceOrder }: Props) {
         <strong>{formatPrice(totalPrice(cart))}</strong>
       </div>
       <button className="button button--primary" disabled={count === 0} onClick={onPlaceOrder}>
-        Place order
+        {isVip ? 'Place VIP order' : 'Place order'}
       </button>
     </section>
   );
