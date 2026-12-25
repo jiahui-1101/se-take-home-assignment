@@ -106,6 +106,25 @@ describe('following an order', () => {
     waitSeconds(10);
     expect(ordersIn('COMPLETE')).toEqual(['Order #1001']);
   });
+
+  it('tells the customer what is happening at every step', () => {
+    const news = () => screen.getByRole('status').textContent;
+
+    click('Customer', 'My orders');
+    expect(news()).toContain('Nothing ordered yet');
+
+    click('Menu', 'Add Apple Pie', 'Place order');
+    expect(news()).toContain('The kitchen is asleep');
+
+    click('Sign out', 'Manager', 'New VIP Order', '+ Bot', 'Sign out', 'Customer', 'My orders');
+    expect(news()).toContain('You are in the queue');
+
+    waitSeconds(10);
+    expect(news()).toContain('Your food is on the grill');
+
+    waitSeconds(10);
+    expect(news()).toContain('Your order is ready');
+  });
 });
 
 describe('running the kitchen', () => {

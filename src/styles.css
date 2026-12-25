@@ -909,13 +909,33 @@ button:disabled {
   gap: 10px;
 }
 
-.notice {
-  padding: 14px 16px;
-  border: 1px solid #ecd68f;
-  border-radius: 12px;
-  background: #fff7dc;
-  color: #5e4400;
-  font-size: 14px;
+/* What the mascot says about the customer's orders. Its head pokes out at the top. */
+.news {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 0 20px 0 14px;
+  border-radius: 18px;
+  background: var(--yellow);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.news .mascot {
+  align-self: flex-end;
+  height: 122px;
+  margin-top: -40px;
+}
+
+.news p {
+  padding: 14px 0;
+}
+
+.news strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.02em;
 }
 
 .board {
@@ -1113,6 +1133,20 @@ button:disabled {
 
   .kitchen-hero__buttons .button {
     padding: 0 4px;
+  }
+
+  .news {
+    gap: 8px;
+    padding: 0 14px 0 6px;
+    font-size: 14px;
+  }
+
+  .news .mascot {
+    height: 100px;
+  }
+
+  .news strong {
+    font-size: 18px;
   }
 
   .board {

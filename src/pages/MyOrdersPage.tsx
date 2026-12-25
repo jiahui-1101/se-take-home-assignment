@@ -1,5 +1,6 @@
 import type { Account } from '../accounts';
 import { CookingProgress } from '../components/CookingProgress';
+import { Mascot, type Mood } from '../components/Mascot';
 import { OrderCard } from '../components/OrderCard';
 import { OrderPanel } from '../components/OrderPanel';
 import { formatTime } from '../formatTime';
@@ -17,6 +18,37 @@ export function MyOrdersPage({ account, kitchen }: Props) {
   const cooking = kitchen.bots.flatMap((bot) => bot.cooking ?? []).filter((c) => isMine(c.order));
   const completed = kitchen.completed.filter(isMine);
 
+  /** What the mascot tells the customer. */
+  function getNews(): { mood: Mood; title: string; text: string } {
+    if (cooking.length > 0) {
+      return {
+        mood: 'cooking',
+        title: 'Your food is on the grill',
+        text: 'Every order takes 10 seconds.',
+      };
+    }
+    if (pending.length > 0 && kitchen.bots.length === 0) {
+      return {
+        mood: 'asleep',
+        title: 'The kitchen is asleep',
+        text: 'Sign in as the manager and add a bot to wake it up.',
+      };
+    }
+    if (pending.length > 0) {
+      return {
+        mood: 'cooking',
+        title: 'You are in the queue',
+        text: 'The bots are busy with the orders before yours.',
+      };
+    }
+    if (completed.length > 0) {
+      return { mood: 'ready', title: 'Your order is ready', text: 'Enjoy your meal!' };
+    }
+    return { mood: 'asleep', title: 'Nothing ordered yet', text: 'Pick something from the menu.' };
+  }
+
+  const news = getNews();
+
   return (
     <>
       <header>
@@ -24,11 +56,12 @@ export function MyOrdersPage({ account, kitchen }: Props) {
         <h1>Follow your food</h1>
       </header>
 
-      {kitchen.bots.length === 0 && (
-        <p className="notice">
-          No bots are running, so orders wait in PENDING. Sign in as the manager to add one.
+      <div className="news" role="status">
+        <Mascot mood={news.mood} />
+        <p>
+          <strong>{news.title}</strong> {news.text}
         </p>
-      )}
+      </div>
 
       <div className="board">
         <OrderPanel title="PENDING" count={pending.length} emptyText="No orders waiting.">
