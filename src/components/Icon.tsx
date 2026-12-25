@@ -6,12 +6,6 @@ const PATHS = {
       <path d="M9.2 5v14M14.8 5v14" />
     </>
   ),
-  bot: (
-    <>
-      <rect x="4" y="8" width="16" height="11" rx="3" />
-      <path d="M12 8V4M9 13h.01M15 13h.01M9.5 16h5" />
-    </>
-  ),
   crown: <path d="M4 8l4 4 4-7 4 7 4-4-1.6 10H5.6z" />,
   lock: (
     <>

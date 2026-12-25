@@ -1,5 +1,5 @@
 import { CookingProgress } from '../components/CookingProgress';
-import { Icon } from '../components/Icon';
+import { Mascot } from '../components/Mascot';
 import { OrderCard } from '../components/OrderCard';
 import { OrderPanel } from '../components/OrderPanel';
 import { formatTime } from '../formatTime';
@@ -36,6 +36,7 @@ export function KitchenPage({ kitchen, onAddOrder, onAddBot, onRemoveBot }: Prop
             - Bot
           </button>
         </div>
+        <Mascot mood={cookingCount > 0 ? 'cooking' : 'asleep'} />
       </header>
 
       <div className="board">
@@ -47,18 +48,19 @@ export function KitchenPage({ kitchen, onAddOrder, onAddBot, onRemoveBot }: Prop
 
         <OrderPanel title="BOTS" count={bots.length} emptyText="Add a bot to start cooking.">
           {bots.map((bot) => {
-            const name = (
-              <span className="bot-name">
-                <Icon name="bot" size={18} />
-                Bot {bot.id}
-              </span>
-            );
+            const name = <span className="bot-name">Bot {bot.id}</span>;
             return bot.cooking ? (
-              <OrderCard key={bot.id} order={bot.cooking.order} aside={name}>
+              <OrderCard
+                key={bot.id}
+                order={bot.cooking.order}
+                picture={<Mascot mood="cooking" />}
+                aside={name}
+              >
                 <CookingProgress startedAt={bot.cooking.startedAt} />
               </OrderCard>
             ) : (
               <li key={bot.id} className="card card--idle">
+                <Mascot mood="asleep" />
                 {name}
                 IDLE
               </li>

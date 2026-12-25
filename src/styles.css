@@ -873,17 +873,25 @@ button:disabled {
 
 /* Kitchen and My orders -------------------------------------------------- */
 
+/* The mascot stands on the right, on a yellow circle. */
 .kitchen-hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   min-height: 214px;
-  padding: 28px 30px;
+  padding: 28px 340px 28px 30px;
+  overflow: hidden;
   border-radius: 22px;
-  background:
-    linear-gradient(90deg, #1d1713 56%, transparent 90%),
-    #1d1713 url('/photos/kitchen-robot.jpg') 100% 34% / 44% auto no-repeat;
+  background: radial-gradient(circle at calc(100% - 200px) 176px, var(--yellow) 154px, #1d1713 155px);
   color: #fff;
+}
+
+.kitchen-hero .mascot {
+  position: absolute;
+  right: 82px;
+  bottom: 0;
+  height: 254px;
 }
 
 .kitchen-hero .eyebrow {
@@ -998,11 +1006,17 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+/* As wide as a food photo, so that the names line up. */
+.card .mascot {
+  width: 64px;
+  margin: -14px -4px -4px -8px;
+}
+
 .card--idle {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 14px;
+  gap: 14px;
+  padding: 10px 14px;
   border-style: dashed;
   color: var(--muted);
   font-size: 13px;
@@ -1010,11 +1024,12 @@ button:disabled {
 }
 
 .bot-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   color: var(--ink);
   font-weight: 700;
+}
+
+.card--idle .bot-name {
+  flex: 1;
 }
 
 .progress {
@@ -1046,6 +1061,22 @@ button:disabled {
 }
 
 @media (max-width: 1000px) {
+  .kitchen-hero {
+    padding-right: 290px;
+    background-image: radial-gradient(circle at calc(100% - 156px) 176px, var(--yellow) 134px, #1d1713 135px);
+  }
+
+  .kitchen-hero .mascot {
+    right: 46px;
+    height: 236px;
+  }
+
+  .kitchen-hero__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+  }
+
   /* PENDING fills the left column, with the other two panels on its right. */
   .board {
     grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
@@ -1062,17 +1093,21 @@ button:disabled {
 }
 
 @media (max-width: 640px) {
+  /* The mascot stands above the heading. */
   .kitchen-hero {
-    min-height: 372px;
-    padding: 20px 16px;
-    background:
-      linear-gradient(0deg, #1d1713 46%, transparent 74%),
-      #1d1713 url('/photos/kitchen-robot.jpg') 50% 100% / cover no-repeat;
+    padding: 186px 16px 20px;
+    background-image: radial-gradient(circle at 50% 34px, var(--yellow) 144px, #1d1713 145px);
+  }
+
+  .kitchen-hero .mascot {
+    inset: -36px 0 auto;
+    margin: auto;
+    height: 220px;
   }
 
   .kitchen-hero__buttons {
-    display: grid;
     grid-template-columns: repeat(2, 1fr);
+    justify-content: stretch;
     gap: 8px;
   }
 

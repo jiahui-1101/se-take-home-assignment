@@ -4,17 +4,19 @@ import type { Order } from '../orderController';
 
 interface Props {
   order: Order;
+  /** Shown on the left, in place of the food photo. */
+  picture?: ReactNode;
   /** Shown on the right, such as the bot's name or the finishing time. */
   aside?: ReactNode;
   /** Shown underneath, such as the cooking progress. */
   children?: ReactNode;
 }
 
-export function OrderCard({ order, aside, children }: Props) {
+export function OrderCard({ order, picture, aside, children }: Props) {
   return (
     <li className="card">
       <div className="card__row">
-        <img className="thumbnail" src={order.items[0].item.photo} alt="" />
+        {picture ?? <img className="thumbnail" src={order.items[0].item.photo} alt="" />}
         <div className="card__text">
           <div className="card__title">
             <strong>
