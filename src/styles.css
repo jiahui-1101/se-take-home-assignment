@@ -1,0 +1,75 @@
+:root {
+  --ink: #191b1c;
+  --muted: #5c6165;
+  --line: #e3e3df;
+  --page: #f3f3f0;
+  --yellow: #ffc400;
+  --yellow-text: #7a5800;
+
+  color: var(--ink);
+  background: var(--page);
+  font-family: 'Inter Variable', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid #b58600;
+  outline-offset: 2px;
+}
+
+/* Shared pieces ---------------------------------------------------------- */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+
+.logo strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+
+.logo span {
+  font-size: 12px;
+  opacity: 0.8;
+}
