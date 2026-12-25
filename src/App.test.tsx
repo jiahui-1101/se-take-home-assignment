@@ -34,6 +34,9 @@ const numbersIn = (part: string) =>
     .queryAllByRole('listitem')
     .map((number) => number.textContent.replace('VIP', ' VIP'));
 
+/** The mascot picture on the page, such as '/mascot/asleep.svg'. */
+const mascot = () => document.querySelector('.mascot')?.getAttribute('src');
+
 /** The names of the menu items on the page. */
 const menuItems = () =>
   within(screen.getByRole('region', { name: 'Menu items' }))
@@ -53,6 +56,13 @@ describe('signing in', () => {
     type('Password', 'wrong');
     click('Sign in');
     expect(screen.getByRole('alert').textContent).toBe('Username or password is incorrect.');
+  });
+
+  it('covers the mascot\'s eyes while the password is typed', () => {
+    fireEvent.focus(screen.getByLabelText('Password'));
+    expect(mascot()).toBe('/mascot/hiding.svg');
+    fireEvent.blur(screen.getByLabelText('Password'));
+    expect(mascot()).toBe('/mascot/ready.svg');
   });
 });
 

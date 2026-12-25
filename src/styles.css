@@ -272,12 +272,25 @@ button:disabled {
 }
 
 .sign-in__card {
+  position: relative;
   flex: 0 1 440px;
+  margin-top: 60px;
   padding: 36px 38px;
   border-radius: 20px;
   background: #fff;
   color: var(--ink);
   box-shadow: 0 20px 60px rgb(10 7 5 / 0.4);
+}
+
+/* Only its top part shows, as if it stands behind the card. */
+.sign-in__card .mascot {
+  position: absolute;
+  right: 30px;
+  bottom: 100%;
+  width: 120px;
+  height: 96px;
+  object-fit: cover;
+  object-position: top;
 }
 
 .sign-in__card h1 {
@@ -390,6 +403,7 @@ button:disabled {
     flex: none;
     width: 100%;
     max-width: 440px;
+    margin: 0;
   }
 
   .sign-in__story > div:last-child {
@@ -400,6 +414,10 @@ button:disabled {
 @media (max-width: 640px) {
   .sign-in__card {
     padding: 26px 20px;
+  }
+
+  .sign-in__card .mascot {
+    right: 12px;
   }
 
   .demo-accounts {

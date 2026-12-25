@@ -2,6 +2,7 @@ import { type SubmitEvent, useState } from 'react';
 import { type Account, DEMO_ACCOUNTS, findAccount, type Role, ROLE_NAMES } from '../accounts';
 import { Icon, type IconName } from '../components/Icon';
 import { Logo } from '../components/Logo';
+import { Mascot } from '../components/Mascot';
 
 const ROLE_ICONS: Record<Role, IconName> = {
   CUSTOMER: 'user',
@@ -13,6 +14,7 @@ export function SignInPage({ onSignIn }: { onSignIn: (account: Account) => void 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isTypingPassword, setIsTypingPassword] = useState(false);
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
@@ -35,6 +37,7 @@ export function SignInPage({ onSignIn }: { onSignIn: (account: Account) => void 
       </div>
 
       <main className="sign-in__card">
+        <Mascot mood={isTypingPassword ? 'hiding' : 'ready'} />
         <p className="eyebrow">Account access</p>
         <h1>Sign in</h1>
         <p>Enter your username and password to continue.</p>
@@ -68,6 +71,8 @@ export function SignInPage({ onSignIn }: { onSignIn: (account: Account) => void 
               placeholder="Enter your password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
+              onFocus={() => setIsTypingPassword(true)}
+              onBlur={() => setIsTypingPassword(false)}
               required
             />
           </div>
