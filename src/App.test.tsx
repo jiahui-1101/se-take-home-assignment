@@ -23,6 +23,21 @@ const ordersIn = (panel: string) =>
     .queryAllByText(/^Order #/)
     .map((title) => title.textContent.trim());
 
+/** The names of the menu items on the page. */
+const menuItems = () =>
+  within(screen.getByRole('region', { name: 'Menu items' }))
+    .getAllByRole('heading')
+    .map((name) => name.textContent);
+
+describe('browsing the menu', () => {
+  it('shows every item, or only the chosen category', () => {
+    click('Menu');
+    expect(menuItems()).toHaveLength(8);
+    click('Drinks');
+    expect(menuItems()).toEqual(['Iced Latte', 'Chocolate Shake']);
+  });
+});
+
 describe('running the kitchen', () => {
   it('shows new orders in PENDING, with VIP orders first', () => {
     click('New Normal Order', 'New VIP Order');
@@ -58,6 +73,15 @@ describe('running the kitchen', () => {
     waitSeconds(9.9);
     expect(ordersIn('COMPLETE')).toEqual([]);
     waitSeconds(0.1);
+    expect(ordersIn('COMPLETE')).toEqual(['Order #1001']);
+  });
+
+  it('keeps cooking while another page is open', () => {
+    click('New Normal Order', '+ Bot');
+    waitSeconds(4);
+    click('Menu');
+    waitSeconds(6);
+    click('Kitchen');
     expect(ordersIn('COMPLETE')).toEqual(['Order #1001']);
   });
 });

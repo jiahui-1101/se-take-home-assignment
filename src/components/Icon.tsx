@@ -1,10 +1,17 @@
 const PATHS = {
+  board: (
+    <>
+      <rect x="3.5" y="5" width="17" height="14" rx="2" />
+      <path d="M9.2 5v14M14.8 5v14" />
+    </>
+  ),
   bot: (
     <>
       <rect x="4" y="8" width="16" height="11" rx="3" />
       <path d="M12 8V4M9 13h.01M15 13h.01M9.5 16h5" />
     </>
   ),
+  menu: <path d="M5 3v6a2.5 2.5 0 0 0 5 0V3M7.5 3v18M17 21v-7h-3c0-6 1-10 3-11z" />,
 };
 
 export type IconName = keyof typeof PATHS;
