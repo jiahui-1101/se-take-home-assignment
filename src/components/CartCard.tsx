@@ -11,7 +11,7 @@ interface Props {
 }
 
 export function CartCard({ cart, isVip, onCartChange, onPlaceOrder }: Props) {
-  const { text } = useLanguage();
+  const { text, language } = useLanguage();
   const count = countItems(cart);
 
   return (
@@ -29,19 +29,19 @@ export function CartCard({ cart, isVip, onCartChange, onPlaceOrder }: Props) {
             <li key={item.id}>
               <img className="thumbnail" src={item.photo} alt="" />
               <div>
-                <strong>{item.name}</strong>
+                <strong>{item.name[language]}</strong>
                 <span>{formatPrice(item.price * quantity)}</span>
               </div>
               <div className="stepper">
                 <button
-                  aria-label={text.cart.removeOne(item.name)}
+                  aria-label={text.cart.removeOne(item.name[language])}
                   onClick={() => onCartChange(removeItem(cart, item))}
                 >
                   <Icon name="minus" size={14} />
                 </button>
                 <span>{quantity}</span>
                 <button
-                  aria-label={text.cart.addOne(item.name)}
+                  aria-label={text.cart.addOne(item.name[language])}
                   onClick={() => onCartChange(addItem(cart, item))}
                 >
                   <Icon name="plus" size={14} />

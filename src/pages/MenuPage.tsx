@@ -13,7 +13,7 @@ interface Props {
 }
 
 export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
-  const { text } = useLanguage();
+  const { text, language } = useLanguage();
   const [category, setCategory] = useState<Category | 'All'>('All');
   const items = MENU.filter((item) => category === 'All' || item.category === category);
 
@@ -44,7 +44,7 @@ export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
             <article key={item.id} className="menu-item">
               <img src={item.photo} alt="" />
               <div>
-                <h3>{item.name}</h3>
+                <h3>{item.name[language]}</h3>
                 <p>
                   {formatPrice(item.price)}
                   {quantity && ` · ${text.menu.added(quantity)}`}
@@ -52,7 +52,7 @@ export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
               </div>
               <button
                 className="button button--primary"
-                aria-label={text.menu.addItem(item.name)}
+                aria-label={text.menu.addItem(item.name[language])}
                 onClick={() => onCartChange(addItem(cart, item))}
               >
                 {text.menu.add}

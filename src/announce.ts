@@ -3,9 +3,10 @@ let audio: AudioContext | undefined;
 
 /**
  * Plays a ding and reads the text aloud. Phones block sound until the first call
- * comes from a tap, which is why the pickup screen has a button for it.
+ * comes from a tap, which is why the pickup screen has a button for it. The locale,
+ * such as 'ms-MY', picks the voice.
  */
-export function announce(text: string) {
+export function announce(text: string, locale: string) {
   audio ??= new AudioContext();
   audio.resume(); // Phones pause it when the screen is locked.
   playDing(audio);
@@ -13,7 +14,7 @@ export function announce(text: string) {
   // Some browsers inside other apps have no voice. They still play the ding.
   if ('speechSynthesis' in window) {
     const speech = new SpeechSynthesisUtterance(text);
-    speech.lang = 'en';
+    speech.lang = locale;
     window.speechSynthesis.speak(speech);
   }
 }

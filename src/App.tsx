@@ -52,12 +52,14 @@ export function App() {
   /** Once the sound is on, it calls out orders on every page, like a real restaurant's speaker. */
   function completeOrder(bot: Bot) {
     send({ type: 'COMPLETE_ORDER', botId: bot.id });
-    if (soundOn && bot.cooking) announce(text.pickup.orderIsReady(bot.cooking.order.id));
+    if (soundOn && bot.cooking) {
+      announce(text.pickup.orderIsReady(bot.cooking.order.id), text.locale);
+    }
   }
 
   function toggleSound() {
     if (soundOn) stopAnnouncing();
-    else announce(text.pickup.soundIsOn);
+    else announce(text.pickup.soundIsOn, text.locale);
     setSoundOn(!soundOn);
   }
 

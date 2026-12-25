@@ -1,6 +1,7 @@
 import { type SubmitEvent, useState } from 'react';
 import { type Account, DEMO_ACCOUNTS, findAccount, type Role } from '../accounts';
 import { Icon, type IconName } from '../components/Icon';
+import { LanguageSwitch } from '../components/LanguageSwitch';
 import { Logo } from '../components/Logo';
 import { Mascot } from '../components/Mascot';
 import { useLanguage } from '../language';
@@ -40,6 +41,7 @@ export function SignInPage({ onSignIn }: { onSignIn: (account: Account) => void 
 
       <main className="sign-in__card">
         <Mascot mood={isTypingPassword ? 'hiding' : 'ready'} />
+        <LanguageSwitch />
         <p className="eyebrow">{text.signIn.eyebrow}</p>
         <h1>{text.signIn.title}</h1>
         <p>{text.signIn.intro}</p>

@@ -3,6 +3,7 @@ import type { Account } from '../accounts';
 import { useLanguage } from '../language';
 import { type Page, PAGES } from '../navigation';
 import { Icon, type IconName } from './Icon';
+import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Logo';
 
 const PAGE_ICONS: Record<Page, IconName> = {
@@ -46,6 +47,7 @@ export function Layout({ account, page, onNavigate, onSignOut, children }: Props
             </button>
           ))}
         </nav>
+        <LanguageSwitch />
         <div className="sidebar__account">
           <div>
             <strong>{account.name}</strong>

@@ -1,5 +1,15 @@
-/** Every word the app shows, grouped by where it is shown. */
+/**
+ * Every word the app shows, grouped by where it is shown. The other languages must
+ * have the same list, so the build fails when one of them misses a text.
+ */
+export type Text = typeof en;
+
 export const en = {
+  /** For the voice that reads out orders, and for screen readers. */
+  locale: 'en-US',
+  shortName: 'EN',
+  language: 'Language',
+
   appName: 'Order controller',
   roles: { CUSTOMER: 'Customer', VIP: 'VIP member', MANAGER: 'Manager' },
   pages: { menu: 'Menu', orders: 'My orders', kitchen: 'Kitchen', pickup: 'Pickup' },

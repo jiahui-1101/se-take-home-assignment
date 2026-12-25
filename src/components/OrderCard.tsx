@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useLanguage } from '../language';
+import { type Language, useLanguage } from '../language';
 import type { OrderLine } from '../menu';
 import type { Order } from '../orderController';
 
@@ -14,7 +14,7 @@ interface Props {
 }
 
 export function OrderCard({ order, picture, aside, children }: Props) {
-  const { text } = useLanguage();
+  const { text, language } = useLanguage();
 
   return (
     <li className="card">
@@ -28,7 +28,7 @@ export function OrderCard({ order, picture, aside, children }: Props) {
             </strong>
             <span className="card__aside">{aside}</span>
           </div>
-          <p>{describeItems(order.items)}</p>
+          <p>{describeItems(order.items, language)}</p>
         </div>
       </div>
       {children}
@@ -36,8 +36,8 @@ export function OrderCard({ order, picture, aside, children }: Props) {
   );
 }
 
-function describeItems(items: OrderLine[]): string {
+function describeItems(items: OrderLine[], language: Language): string {
   return items
-    .map(({ item, quantity }) => (quantity > 1 ? `${quantity} × ${item.name}` : item.name))
+    .map(({ item, quantity }) => (quantity > 1 ? `${quantity} × ` : '') + item.name[language])
     .join(', ');
 }

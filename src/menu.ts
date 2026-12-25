@@ -1,8 +1,10 @@
+import type { Language } from './language';
+
 export type Category = 'Burgers' | 'Sides' | 'Drinks' | 'Desserts';
 
 export interface MenuItem {
   id: string;
-  name: string;
+  name: Record<Language, string>;
   category: Category;
   /** In sen (RM 1.00 = 100), so totals never pick up rounding errors. */
   price: number;
@@ -20,56 +22,56 @@ export const CATEGORIES: Category[] = ['Burgers', 'Sides', 'Drinks', 'Desserts']
 export const MENU: MenuItem[] = [
   {
     id: 'classic-burger',
-    name: 'Classic Burger',
+    name: { en: 'Classic Burger', ms: 'Burger Klasik' },
     category: 'Burgers',
     price: 1290,
     photo: '/photos/classic-burger.jpg',
   },
   {
     id: 'double-cheeseburger',
-    name: 'Double Cheeseburger',
+    name: { en: 'Double Cheeseburger', ms: 'Burger Keju Berganda' },
     category: 'Burgers',
     price: 1690,
     photo: '/photos/double-cheeseburger.jpg',
   },
   {
     id: 'chicken-burger',
-    name: 'Crispy Chicken Burger',
+    name: { en: 'Crispy Chicken Burger', ms: 'Burger Ayam Rangup' },
     category: 'Burgers',
     price: 1390,
     photo: '/photos/chicken-burger.jpg',
   },
   {
     id: 'golden-fries',
-    name: 'Golden Fries',
+    name: { en: 'Golden Fries', ms: 'Kentang Goreng' },
     category: 'Sides',
     price: 690,
     photo: '/photos/golden-fries.jpg',
   },
   {
     id: 'chicken-tenders',
-    name: 'Chicken Tenders',
+    name: { en: 'Chicken Tenders', ms: 'Jejari Ayam' },
     category: 'Sides',
     price: 1190,
     photo: '/photos/chicken-tenders.jpg',
   },
   {
     id: 'iced-latte',
-    name: 'Iced Latte',
+    name: { en: 'Iced Latte', ms: 'Latte Ais' },
     category: 'Drinks',
     price: 790,
     photo: '/photos/iced-latte.jpg',
   },
   {
     id: 'chocolate-shake',
-    name: 'Chocolate Shake',
+    name: { en: 'Chocolate Shake', ms: 'Milkshake Coklat' },
     category: 'Drinks',
     price: 990,
     photo: '/photos/chocolate-shake.jpg',
   },
   {
     id: 'apple-pie',
-    name: 'Apple Pie',
+    name: { en: 'Apple Pie', ms: 'Pai Epal' },
     category: 'Desserts',
     price: 890,
     photo: '/photos/apple-pie.jpg',

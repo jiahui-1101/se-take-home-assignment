@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { announce } from './announce';
 import { App } from './App';
+import { LanguageProvider } from './language';
 
 // The test page has no speaker, so this only remembers what was said.
 vi.mock('./announce');
@@ -11,7 +12,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   // The test page can't scroll, so this stands in. It returns a promise, as new browsers do.
   window.scrollTo = vi.fn(async () => {});
-  render(<App />);
+  render(<App />, { wrapper: LanguageProvider });
 });
 
 afterEach(() => {
@@ -24,6 +25,9 @@ const click = (...names: string[]) =>
 
 const type = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+const chooseLanguage = (language: string) =>
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: language } });
 
 const waitSeconds = (seconds: number) => act(() => vi.advanceTimersByTime(seconds * 1000));
 
@@ -210,11 +214,31 @@ describe('running the kitchen', () => {
 
     click('Pickup', 'Turn on sound', 'Kitchen', 'New Normal Order');
     waitSeconds(10);
-    expect(announce).toHaveBeenLastCalledWith('Order 1002 is ready');
+    expect(announce).toHaveBeenLastCalledWith('Order 1002 is ready', 'en-US');
 
     vi.mocked(announce).mockClear();
     click('Pickup', 'Turn off sound', 'Kitchen', 'New Normal Order');
     waitSeconds(10);
     expect(announce).not.toHaveBeenCalled();
+  });
+});
+
+describe('choosing a language', () => {
+  it('changes the words, the food and the voice, and keeps the language after signing out', () => {
+    chooseLanguage('ms');
+    expect(screen.getByRole('heading', { name: 'Log masuk' })).toBeTruthy();
+    expect(document.documentElement.lang).toBe('ms-MY');
+
+    click('Pelanggan', 'Tambah Burger Klasik', 'Buat pesanan', 'Log keluar');
+    click('Pengurus', '+ Bot', 'Kaunter', 'Hidupkan bunyi');
+    waitSeconds(10);
+    expect(announce).toHaveBeenLastCalledWith('Pesanan 1001 sudah siap', 'ms-MY');
+  });
+
+  it('changes orders that are already in the kitchen', () => {
+    click('Manager', 'Menu', 'Add Golden Fries', 'Place order');
+    chooseLanguage('ms');
+    expect(screen.getByText('Kentang Goreng')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'MENUNGGU' })).toBeTruthy();
   });
 });

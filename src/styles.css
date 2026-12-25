@@ -44,7 +44,8 @@ ul {
 }
 
 button,
-input {
+input,
+select {
   color: inherit;
   font: inherit;
 }
@@ -122,6 +123,16 @@ button:disabled {
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fff;
+}
+
+.language-switch {
+  height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .thumbnail {
@@ -293,6 +304,12 @@ button:disabled {
   object-position: top;
 }
 
+.sign-in__card .language-switch {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+}
+
 .sign-in__card h1 {
   margin: 10px 0 8px;
   font-size: 42px;
@@ -416,6 +433,11 @@ button:disabled {
     padding: 26px 20px;
   }
 
+  .sign-in__card .language-switch {
+    top: 12px;
+    right: 12px;
+  }
+
   .sign-in__card .mascot {
     right: 12px;
   }
@@ -426,6 +448,10 @@ button:disabled {
 }
 
 @media (max-width: 359px) {
+  .sign-in__card h1 {
+    font-size: 36px;
+  }
+
   .demo-accounts button {
     font-size: 12px;
   }
@@ -484,12 +510,16 @@ button:disabled {
   color: var(--yellow);
 }
 
+.sidebar .language-switch {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .sidebar__account {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
@@ -536,8 +566,12 @@ button:disabled {
     flex-direction: row;
   }
 
-  .sidebar__account {
+  .sidebar .language-switch {
+    align-self: center;
     margin: 0 0 0 auto;
+  }
+
+  .sidebar__account {
     padding: 0;
     border: 0;
     text-align: right;
@@ -546,18 +580,28 @@ button:disabled {
 
 @media (max-width: 640px) {
   .sidebar {
+    justify-content: space-between;
     gap: 12px 8px;
   }
 
+  /* The second row: the pages, then the language. */
   .sidebar nav {
     order: 1;
-    flex: 1 0 100%;
+    flex: 1 0 70%;
+  }
+
+  .sidebar .language-switch {
+    order: 2;
   }
 
   .nav-link {
     flex: 1;
+    flex-direction: column;
     justify-content: center;
+    gap: 3px;
+    min-height: 50px;
     padding: 0;
+    font-size: 12px;
   }
 }
 
@@ -874,7 +918,7 @@ button:disabled {
   .categories button {
     flex: auto;
     min-width: 44px;
-    padding: 0 4px;
+    padding: 0 3px;
     font-size: 13px;
   }
 
