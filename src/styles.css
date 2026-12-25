@@ -587,6 +587,20 @@ button:disabled {
   }
 }
 
+@media (max-width: 1000px) {
+  .sidebar {
+    gap: 16px;
+  }
+
+  .nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 50px;
+    font-size: 12px;
+  }
+}
+
 @media (max-width: 640px) {
   .sidebar {
     justify-content: space-between;
@@ -605,12 +619,7 @@ button:disabled {
 
   .nav-link {
     flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;
-    min-height: 50px;
     padding: 0;
-    font-size: 12px;
   }
 }
 
@@ -833,9 +842,15 @@ button:disabled {
 }
 
 .menu-item p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
   margin-top: 5px;
   font-size: 13px;
-  white-space: nowrap;
+}
+
+.menu-item p strong {
+  color: var(--yellow);
 }
 
 /* Bigger buttons for fingers. */
@@ -1166,6 +1181,10 @@ button:disabled {
     display: grid;
     grid-template-columns: repeat(2, auto);
     justify-content: start;
+  }
+
+  .kitchen-hero__buttons .button {
+    padding: 0 14px;
   }
 
   /* PENDING fills the left column, with the other two panels on its right. */

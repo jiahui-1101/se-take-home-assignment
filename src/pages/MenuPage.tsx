@@ -47,7 +47,7 @@ export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
                 <h3>{item.name[language]}</h3>
                 <p>
                   {formatPrice(item.price)}
-                  {quantity && ` · ${text.menu.added(quantity)}`}
+                  {quantity && <strong>{text.menu.added(quantity)}</strong>}
                 </p>
               </div>
               <button
