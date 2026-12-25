@@ -51,6 +51,75 @@ button:disabled {
 
 /* Shared pieces ---------------------------------------------------------- */
 
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--yellow-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.button--primary {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: #eeb600;
+}
+
+.button--light {
+  background: #fff;
+  color: var(--ink);
+}
+
+.button--light:hover {
+  background: #ecece8;
+}
+
+.button--outline {
+  border-color: #8d857e;
+  background: transparent;
+  color: #fff;
+}
+
+.button--outline:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.vip-tag {
+  margin-left: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+
 .logo {
   display: flex;
   align-items: center;
@@ -72,4 +141,222 @@ button:disabled {
 .logo span {
   font-size: 12px;
   opacity: 0.8;
+}
+
+/* Side menu -------------------------------------------------------------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 18px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 18px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  height: calc(100vh - 28px);
+  padding: 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.layout main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 8px 0 12px;
+}
+
+.layout h1 {
+  margin-top: 6px;
+  font-size: 28px;
+  letter-spacing: -0.035em;
+}
+
+/* Kitchen and My orders -------------------------------------------------- */
+
+.kitchen-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 214px;
+  padding: 28px 30px;
+  border-radius: 22px;
+  background:
+    linear-gradient(90deg, #1d1713 56%, transparent 90%),
+    #1d1713 url('/photos/kitchen-robot.jpg') 100% 34% / 44% auto no-repeat;
+  color: #fff;
+}
+
+.kitchen-hero .eyebrow {
+  color: var(--yellow);
+}
+
+.kitchen-hero h1 {
+  margin: 8px 0 20px;
+  font-size: 36px;
+}
+
+.kitchen-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.panel h2::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--yellow);
+}
+
+.panel__count {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.panel__empty {
+  padding: 18px 10px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.panel ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  padding: 10px 12px 10px 10px;
+  border: 1px solid #e8e8e4;
+  border-radius: 12px;
+}
+
+.card__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.card__text strong {
+  display: block;
+  font-size: 15px;
+}
+
+.card__text > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card__aside {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.card--idle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  border-style: dashed;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bot-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .sidebar {
+    position: static;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    gap: 14px;
+    height: auto;
+    padding: 14px;
+  }
+
+  .sidebar nav {
+    order: 1;
+    flex: 1 0 100%;
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 560px) {
+  .kitchen-hero {
+    min-height: 372px;
+    padding: 22px;
+    background:
+      linear-gradient(0deg, #1d1713 50%, transparent 82%),
+      #1d1713 url('/photos/kitchen-robot.jpg') 50% 30% / cover no-repeat;
+  }
+
+  .kitchen-hero__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kitchen-hero__buttons .button {
+    padding: 0 8px;
+  }
 }

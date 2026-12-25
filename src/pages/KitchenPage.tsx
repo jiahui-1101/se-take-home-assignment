@@ -1,0 +1,67 @@
+import { Icon } from '../components/Icon';
+import { OrderCard } from '../components/OrderCard';
+import { OrderPanel } from '../components/OrderPanel';
+import type { KitchenState, OrderType } from '../orderController';
+
+interface Props {
+  kitchen: KitchenState;
+  onAddOrder: (type: OrderType) => void;
+  onAddBot: () => void;
+  onRemoveBot: () => void;
+}
+
+/** The manager's board: every order, every bot, and the buttons that control them. */
+export function KitchenPage({ kitchen, onAddOrder, onAddBot, onRemoveBot }: Props) {
+  const { pending, bots } = kitchen;
+  const cookingCount = bots.filter((bot) => bot.cooking).length;
+
+  return (
+    <>
+      <header className="kitchen-hero">
+        <p className="eyebrow">Kitchen</p>
+        <h1>{bots.length === 0 ? 'No bots yet' : `${cookingCount} of ${bots.length} bots cooking`}</h1>
+        <div className="kitchen-hero__buttons">
+          <button className="button button--light" onClick={() => onAddOrder('NORMAL')}>
+            New Normal Order
+          </button>
+          <button className="button button--primary" onClick={() => onAddOrder('VIP')}>
+            New VIP Order
+          </button>
+          <button className="button button--outline" onClick={onAddBot}>
+            + Bot
+          </button>
+          <button className="button button--outline" onClick={onRemoveBot} disabled={bots.length === 0}>
+            - Bot
+          </button>
+        </div>
+      </header>
+
+      <div className="board">
+        <OrderPanel title="PENDING" count={pending.length} emptyText="No orders waiting.">
+          {pending.map((order) => (
+            <OrderCard key={order.id} order={order} />
+          ))}
+        </OrderPanel>
+
+        <OrderPanel title="BOTS" count={bots.length} emptyText="Add a bot to start cooking.">
+          {bots.map((bot) => {
+            const name = (
+              <span className="bot-name">
+                <Icon name="bot" size={18} />
+                Bot {bot.id}
+              </span>
+            );
+            return bot.cooking ? (
+              <OrderCard key={bot.id} order={bot.cooking} aside={name} />
+            ) : (
+              <li key={bot.id} className="card card--idle">
+                {name}
+                IDLE
+              </li>
+            );
+          })}
+        </OrderPanel>
+      </div>
+    </>
+  );
+}
