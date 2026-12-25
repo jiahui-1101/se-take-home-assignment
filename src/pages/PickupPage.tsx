@@ -1,3 +1,4 @@
+import { Mascot } from '../components/Mascot';
 import type { KitchenState, Order } from '../orderController';
 
 /** Older orders have been collected by now, so they leave the screen. */
@@ -10,9 +11,12 @@ export function PickupPage({ kitchen }: { kitchen: KitchenState }) {
 
   return (
     <div className="pickup">
-      <header>
-        <p className="eyebrow">Pickup screen</p>
-        <h1>Look for your number</h1>
+      <header className="pickup__header">
+        <div>
+          <p className="eyebrow">Pickup screen</p>
+          <h1>Look for your number</h1>
+        </div>
+        <Mascot mood={cooking.length > 0 ? 'cooking' : ready.length > 0 ? 'ready' : 'asleep'} />
       </header>
       <OrderNumbers
         title="Preparing"
