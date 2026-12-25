@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { OrderLine } from '../menu';
 import type { Order } from '../orderController';
 
 interface Props {
@@ -13,14 +14,22 @@ export function OrderCard({ order, aside, children }: Props) {
   return (
     <li className="card">
       <div className="card__row">
+        <img className="thumbnail" src={order.items[0].item.photo} alt="" />
         <div className="card__text">
           <strong>
             Order #{order.id} {order.type === 'VIP' && <span className="vip-tag">VIP</span>}
           </strong>
+          <span>{describeItems(order.items)}</span>
         </div>
         <span className="card__aside">{aside}</span>
       </div>
       {children}
     </li>
   );
+}
+
+function describeItems(items: OrderLine[]): string {
+  return items
+    .map(({ item, quantity }) => (quantity > 1 ? `${quantity} × ${item.name}` : item.name))
+    .join(', ');
 }

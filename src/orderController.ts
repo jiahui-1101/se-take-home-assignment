@@ -1,3 +1,5 @@
+import type { OrderLine } from './menu';
+
 /**
  * All order and bot rules live here as pure functions: state in, new state out.
  * There is no React and no timer in this file, so every rule can be unit tested.
@@ -10,6 +12,7 @@ export type OrderType = 'NORMAL' | 'VIP';
 export interface Order {
   id: number;
   type: OrderType;
+  items: OrderLine[];
 }
 
 export interface CompletedOrder extends Order {
@@ -34,7 +37,7 @@ export interface KitchenState {
 }
 
 export type Action =
-  | { type: 'ADD_ORDER'; orderType: OrderType }
+  | { type: 'ADD_ORDER'; orderType: OrderType; items: OrderLine[] }
   | { type: 'ADD_BOT' }
   | { type: 'REMOVE_BOT' }
   | { type: 'COMPLETE_ORDER'; botId: number };
@@ -60,7 +63,11 @@ export function reducer(state: KitchenState, action: TimedAction): KitchenState 
 function applyAction(state: KitchenState, action: TimedAction): KitchenState {
   switch (action.type) {
     case 'ADD_ORDER': {
-      const order: Order = { id: state.nextOrderId, type: action.orderType };
+      const order: Order = {
+        id: state.nextOrderId,
+        type: action.orderType,
+        items: action.items,
+      };
       return {
         ...state,
         pending: addToPending(state.pending, order),

@@ -110,6 +110,14 @@ button:disabled {
   background: rgb(255 255 255 / 0.12);
 }
 
+.thumbnail {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
 .vip-tag {
   margin-left: 4px;
   padding: 3px 8px;
@@ -246,6 +254,103 @@ button:disabled {
   margin-top: 10px;
   font-size: 34px;
   line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.cart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 0 1 360px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.cart h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.cart h2 span,
+.cart__empty,
+.cart li span,
+.cart__total span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.cart ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart li > div:not(.stepper) {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart li strong {
+  display: block;
+  font-size: 14px;
+}
+
+.cart .thumbnail {
+  width: 44px;
+  height: 44px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.stepper button:hover {
+  background: #f3f3f0;
+}
+
+.cart .stepper span {
+  min-width: 28px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cart__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.cart__total strong {
+  font-size: 26px;
   letter-spacing: -0.04em;
 }
 
@@ -514,6 +619,15 @@ button:disabled {
   .menu-hero__text {
     align-self: flex-start;
     padding: 200px 6px 0;
+  }
+
+  .cart {
+    flex: none;
+  }
+
+  .stepper button {
+    width: 44px;
+    height: 44px;
   }
 }
 

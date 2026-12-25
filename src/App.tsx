@@ -1,8 +1,9 @@
 import { useReducer, useState } from 'react';
 import { BotTimer } from './components/BotTimer';
 import { Layout } from './components/Layout';
+import { MENU, type OrderLine } from './menu';
 import { type Page, PAGES } from './navigation';
-import { type Action, initialState, reducer } from './orderController';
+import { type Action, initialState, type OrderType, reducer } from './orderController';
 import { KitchenPage } from './pages/KitchenPage';
 import { MenuPage } from './pages/MenuPage';
 
@@ -11,8 +12,21 @@ export function App() {
   // change page.
   const [kitchen, dispatch] = useReducer(reducer, initialState);
   const [page, setPage] = useState<Page>(PAGES[0]);
+  const [cart, setCart] = useState<OrderLine[]>([]);
 
   const send = (action: Action) => dispatch({ ...action, now: Date.now() });
+
+  function placeOrder() {
+    send({ type: 'ADD_ORDER', orderType: 'NORMAL', items: cart });
+    setCart([]);
+    setPage('kitchen');
+  }
+
+  /** The quick order buttons take one item, a different one each time. */
+  function addCounterOrder(orderType: OrderType) {
+    const item = MENU[kitchen.nextOrderId % MENU.length];
+    send({ type: 'ADD_ORDER', orderType, items: [{ item, quantity: 1 }] });
+  }
 
   return (
     <>
@@ -25,11 +39,13 @@ export function App() {
       ))}
 
       <Layout page={page} onNavigate={setPage}>
-        {page === 'menu' && <MenuPage />}
+        {page === 'menu' && (
+          <MenuPage cart={cart} onCartChange={setCart} onPlaceOrder={placeOrder} />
+        )}
         {page === 'kitchen' && (
           <KitchenPage
             kitchen={kitchen}
-            onAddOrder={(orderType) => send({ type: 'ADD_ORDER', orderType })}
+            onAddOrder={addCounterOrder}
             onAddBot={() => send({ type: 'ADD_BOT' })}
             onRemoveBot={() => send({ type: 'REMOVE_BOT' })}
           />

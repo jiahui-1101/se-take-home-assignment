@@ -38,6 +38,17 @@ describe('browsing the menu', () => {
   });
 });
 
+describe('ordering from the menu', () => {
+  it('sends the cart to the kitchen as one order, then empties it', () => {
+    click('Menu', 'Add Classic Burger', 'Add Golden Fries', 'Add Golden Fries', 'Place order');
+    expect(ordersIn('PENDING')).toEqual(['Order #1001']);
+    expect(screen.getByText('Classic Burger, 2 × Golden Fries')).toBeTruthy();
+
+    click('Menu');
+    expect(screen.getByText('0 items')).toBeTruthy();
+  });
+});
+
 describe('running the kitchen', () => {
   it('shows new orders in PENDING, with VIP orders first', () => {
     click('New Normal Order', 'New VIP Order');

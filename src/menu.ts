@@ -9,6 +9,12 @@ export interface MenuItem {
   photo: string;
 }
 
+/** One line of a cart or an order. */
+export interface OrderLine {
+  item: MenuItem;
+  quantity: number;
+}
+
 export const CATEGORIES: Category[] = ['Burgers', 'Sides', 'Drinks', 'Desserts'];
 
 export const MENU: MenuItem[] = [

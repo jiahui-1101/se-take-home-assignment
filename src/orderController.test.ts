@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { type Action, initialState, type KitchenState, reducer } from './orderController';
 
-const addNormal: Action = { type: 'ADD_ORDER', orderType: 'NORMAL' };
-const addVip: Action = { type: 'ADD_ORDER', orderType: 'VIP' };
+const addNormal: Action = { type: 'ADD_ORDER', orderType: 'NORMAL', items: [] };
+const addVip: Action = { type: 'ADD_ORDER', orderType: 'VIP', items: [] };
 const addBot: Action = { type: 'ADD_BOT' };
 const removeBot: Action = { type: 'REMOVE_BOT' };
 const complete = (botId: number): Action => ({ type: 'COMPLETE_ORDER', botId });

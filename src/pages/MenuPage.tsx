@@ -1,7 +1,15 @@
 import { useState } from 'react';
-import { CATEGORIES, type Category, formatPrice, MENU } from '../menu';
+import { addItem } from '../cart';
+import { CartCard } from '../components/CartCard';
+import { CATEGORIES, type Category, formatPrice, MENU, type OrderLine } from '../menu';
 
-export function MenuPage() {
+interface Props {
+  cart: OrderLine[];
+  onCartChange: (cart: OrderLine[]) => void;
+  onPlaceOrder: () => void;
+}
+
+export function MenuPage({ cart, onCartChange, onPlaceOrder }: Props) {
   const [category, setCategory] = useState<Category | 'All'>('All');
   const items = MENU.filter((item) => category === 'All' || item.category === category);
 
@@ -17,6 +25,7 @@ export function MenuPage() {
           <p>Cooked by bots</p>
           <h2>10 seconds on the grill.</h2>
         </div>
+        <CartCard cart={cart} onCartChange={onCartChange} onPlaceOrder={onPlaceOrder} />
       </div>
 
       <div className="categories" role="group" aria-label="Categories">
@@ -28,15 +37,28 @@ export function MenuPage() {
       </div>
 
       <section className="menu-grid" aria-label="Menu items">
-        {items.map((item) => (
-          <article key={item.id} className="menu-item">
-            <img src={item.photo} alt="" />
-            <div>
-              <h3>{item.name}</h3>
-              <p>{formatPrice(item.price)}</p>
-            </div>
-          </article>
-        ))}
+        {items.map((item) => {
+          const quantity = cart.find((line) => line.item.id === item.id)?.quantity;
+          return (
+            <article key={item.id} className="menu-item">
+              <img src={item.photo} alt="" />
+              <div>
+                <h3>{item.name}</h3>
+                <p>
+                  {formatPrice(item.price)}
+                  {quantity && ` · ${quantity} added`}
+                </p>
+              </div>
+              <button
+                className="button button--primary"
+                aria-label={`Add ${item.name}`}
+                onClick={() => onCartChange(addItem(cart, item))}
+              >
+                Add
+              </button>
+            </article>
+          );
+        })}
       </section>
     </>
   );
