@@ -110,12 +110,12 @@ button:disabled {
 
 .button--outline {
   border-color: #8d857e;
-  background: transparent;
+  background: rgb(29 23 19 / 0.8); /* Stays readable where it covers a photo. */
   color: #fff;
 }
 
 .button--outline:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.12);
+  background: #3b332e;
 }
 
 .icon-button {
@@ -130,16 +130,16 @@ button:disabled {
 }
 
 .thumbnail {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   flex: none;
   border-radius: 9px;
   object-fit: cover;
 }
 
 .vip-tag {
-  margin-left: 4px;
-  padding: 3px 8px;
+  margin-left: 2px;
+  padding: 3px 7px;
   border-radius: 6px;
   background: var(--yellow);
   color: var(--ink);
@@ -709,7 +709,7 @@ button:disabled {
 
 .kitchen-hero h1 {
   margin: 8px 0 20px;
-  font-size: 36px;
+  font-size: clamp(28px, 8vw, 36px);
 }
 
 .kitchen-hero__buttons {
@@ -729,7 +729,7 @@ button:disabled {
 
 .board {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   align-items: start;
 }
@@ -777,7 +777,7 @@ button:disabled {
 }
 
 .card {
-  padding: 10px 12px 10px 10px;
+  padding: 10px;
   border: 1px solid #e8e8e4;
   border-radius: 12px;
 }
@@ -785,7 +785,7 @@ button:disabled {
 .card__row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .card__text {
@@ -793,18 +793,23 @@ button:disabled {
   min-width: 0;
 }
 
-.card__text strong {
-  display: block;
+.card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 6px;
   font-size: 15px;
 }
 
-.card__text > span {
+.card__text p {
+  margin-top: 3px;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.45;
 }
 
 .card__aside {
-  flex: none;
   color: var(--muted);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -855,6 +860,56 @@ button:disabled {
 .progress span {
   min-width: 52px;
   text-align: right;
+}
+
+@media (max-width: 1000px) {
+  /* PENDING fills the left column, with the other two panels on its right. */
+  .board {
+    grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .panel {
+    padding: 14px 12px;
+  }
+
+  .panel:first-child {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .kitchen-hero {
+    min-height: 372px;
+    padding: 20px 16px;
+    background:
+      linear-gradient(0deg, #1d1713 46%, transparent 74%),
+      #1d1713 url('/photos/kitchen-robot.jpg') 50% 100% / cover no-repeat;
+  }
+
+  .kitchen-hero__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .kitchen-hero__buttons .button {
+    padding: 0 4px;
+  }
+
+  .board {
+    grid-template: none;
+  }
+
+  .panel:first-child {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 359px) {
+  .kitchen-hero__buttons .button {
+    font-size: 13px;
+  }
 }
 
 /* Small screens ---------------------------------------------------------- */
@@ -918,22 +973,5 @@ button:disabled {
     justify-content: flex-end;
     min-height: 250px;
     padding: 12px;
-  }
-
-  .kitchen-hero {
-    min-height: 372px;
-    padding: 22px;
-    background:
-      linear-gradient(0deg, #1d1713 50%, transparent 82%),
-      #1d1713 url('/photos/kitchen-robot.jpg') 50% 30% / cover no-repeat;
-  }
-
-  .kitchen-hero__buttons {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .kitchen-hero__buttons .button {
-    padding: 0 8px;
   }
 }

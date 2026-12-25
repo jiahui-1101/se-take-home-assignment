@@ -16,12 +16,14 @@ export function OrderCard({ order, aside, children }: Props) {
       <div className="card__row">
         <img className="thumbnail" src={order.items[0].item.photo} alt="" />
         <div className="card__text">
-          <strong>
-            Order #{order.id} {order.type === 'VIP' && <span className="vip-tag">VIP</span>}
-          </strong>
-          <span>{describeItems(order.items)}</span>
+          <div className="card__title">
+            <strong>
+              Order #{order.id} {order.type === 'VIP' && <span className="vip-tag">VIP</span>}
+            </strong>
+            <span className="card__aside">{aside}</span>
+          </div>
+          <p>{describeItems(order.items)}</p>
         </div>
-        <span className="card__aside">{aside}</span>
       </div>
       {children}
     </li>
