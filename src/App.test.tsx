@@ -4,6 +4,8 @@ import { App } from './App';
 
 beforeEach(() => {
   vi.useFakeTimers();
+  // The test page can't scroll, so this stands in. It returns a promise, as new browsers do.
+  window.scrollTo = vi.fn(async () => {});
   render(<App />);
 });
 
@@ -66,6 +68,13 @@ describe('ordering from the menu', () => {
 
     click('Menu');
     expect(screen.getByText('0 items')).toBeTruthy();
+  });
+
+  it('opens the next page at its top, not where the menu was scrolled to', () => {
+    click('Customer', 'Add Apple Pie');
+    vi.mocked(window.scrollTo).mockClear();
+    click('Place order');
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
   });
 
   it('puts a VIP member ahead of everyone else', () => {

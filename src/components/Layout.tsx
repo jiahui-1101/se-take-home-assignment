@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { type Account, ROLE_NAMES } from '../accounts';
 import { type Page, PAGES } from '../navigation';
 import { Icon, type IconName } from './Icon';
@@ -20,6 +20,11 @@ interface Props {
 
 /** The side menu around every page once someone is signed in. */
 export function Layout({ account, page, onNavigate, onSignOut, children }: Props) {
+  // A new page opens at its top, however far down the last one was scrolled.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page]);
+
   return (
     <div className="layout">
       <aside className="sidebar">
