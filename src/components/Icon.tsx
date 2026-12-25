@@ -13,6 +13,7 @@ const PATHS = {
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </>
   ),
+  mute: <path d="M4 9.5v5h3.5l5 4v-13l-5 4zM16.5 9.5l5 5M21.5 9.5l-5 5" />,
   menu: <path d="M5 3v6a2.5 2.5 0 0 0 5 0V3M7.5 3v18M17 21v-7h-3c0-6 1-10 3-11z" />,
   minus: <path d="M5 12h14" />,
   plus: <path d="M12 5v14M5 12h14" />,
@@ -24,6 +25,7 @@ const PATHS = {
     </>
   ),
   signOut: <path d="M14 4H6v16h8M10 12h11M17 8l4 4-4 4" />,
+  sound: <path d="M4 9.5v5h3.5l5 4v-13l-5 4zM16 9.2a4 4 0 0 1 0 5.6M18.4 6.6a7.6 7.6 0 0 1 0 10.8" />,
   user: (
     <>
       <circle cx="12" cy="8" r="3.6" />

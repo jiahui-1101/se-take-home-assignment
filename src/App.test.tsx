@@ -1,8 +1,13 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { announce } from './announce';
 import { App } from './App';
 
+// The test page has no speaker, so this only remembers what was said.
+vi.mock('./announce');
+
 beforeEach(() => {
+  vi.clearAllMocks();
   vi.useFakeTimers();
   // The test page can't scroll, so this stands in. It returns a promise, as new browsers do.
   window.scrollTo = vi.fn(async () => {});
@@ -196,5 +201,20 @@ describe('running the kitchen', () => {
     waitSeconds(10);
     expect(numbersIn('Preparing')).toEqual(['1001']);
     expect(numbersIn('Ready to collect')).toEqual(['1002 VIP']);
+  });
+
+  it('calls out finished orders on any page, but only while the sound is on', () => {
+    click('+ Bot', 'New Normal Order');
+    waitSeconds(10);
+    expect(announce).not.toHaveBeenCalled();
+
+    click('Pickup', 'Turn on sound', 'Kitchen', 'New Normal Order');
+    waitSeconds(10);
+    expect(announce).toHaveBeenLastCalledWith('Order 1002 is ready');
+
+    vi.mocked(announce).mockClear();
+    click('Pickup', 'Turn off sound', 'Kitchen', 'New Normal Order');
+    waitSeconds(10);
+    expect(announce).not.toHaveBeenCalled();
   });
 });

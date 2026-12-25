@@ -1200,7 +1200,12 @@ button:disabled {
   justify-content: space-between;
 }
 
+.pickup__header .button {
+  margin-top: 14px;
+}
+
 .pickup__header .mascot {
+  align-self: flex-end;
   height: 150px;
   margin: 0 24px -26px 0;
 }

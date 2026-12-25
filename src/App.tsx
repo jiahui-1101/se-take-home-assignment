@@ -1,10 +1,11 @@
 import { useReducer, useState } from 'react';
 import type { Account } from './accounts';
+import { announce, stopAnnouncing } from './announce';
 import { BotTimer } from './components/BotTimer';
 import { Layout } from './components/Layout';
 import { MENU, type OrderLine } from './menu';
 import { type Page, PAGES } from './navigation';
-import { type Action, initialState, type OrderType, reducer } from './orderController';
+import { type Action, type Bot, initialState, type OrderType, reducer } from './orderController';
 import { KitchenPage } from './pages/KitchenPage';
 import { MenuPage } from './pages/MenuPage';
 import { MyOrdersPage } from './pages/MyOrdersPage';
@@ -18,6 +19,7 @@ export function App() {
   const [account, setAccount] = useState<Account | null>(null);
   const [page, setPage] = useState<Page>('menu');
   const [cart, setCart] = useState<OrderLine[]>([]);
+  const [soundOn, setSoundOn] = useState(false);
 
   const send = (action: Action) => dispatch({ ...action, now: Date.now() });
 
@@ -44,14 +46,22 @@ export function App() {
     send({ type: 'ADD_ORDER', orderType, items: [{ item, quantity: 1 }], customer: 'Counter' });
   }
 
+  /** Once the sound is on, it calls out orders on every page, like a real restaurant's speaker. */
+  function completeOrder(bot: Bot) {
+    send({ type: 'COMPLETE_ORDER', botId: bot.id });
+    if (soundOn && bot.cooking) announce(`Order ${bot.cooking.order.id} is ready`);
+  }
+
+  function toggleSound() {
+    if (soundOn) stopAnnouncing();
+    else announce('Sound is on');
+    setSoundOn(!soundOn);
+  }
+
   return (
     <>
       {kitchen.bots.map((bot) => (
-        <BotTimer
-          key={bot.id}
-          bot={bot}
-          onDone={() => send({ type: 'COMPLETE_ORDER', botId: bot.id })}
-        />
+        <BotTimer key={bot.id} bot={bot} onDone={() => completeOrder(bot)} />
       ))}
 
       {account ? (
@@ -65,7 +75,9 @@ export function App() {
             />
           )}
           {page === 'orders' && <MyOrdersPage account={account} kitchen={kitchen} />}
-          {page === 'pickup' && <PickupPage kitchen={kitchen} />}
+          {page === 'pickup' && (
+            <PickupPage kitchen={kitchen} soundOn={soundOn} onToggleSound={toggleSound} />
+          )}
           {page === 'kitchen' && (
             <KitchenPage
               kitchen={kitchen}
