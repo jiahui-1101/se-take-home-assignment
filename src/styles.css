@@ -165,6 +165,41 @@ button:disabled {
   opacity: 0.8;
 }
 
+/* The white edge makes it a sticker, so that it also stands out on dark backgrounds. */
+.mascot {
+  display: block;
+  flex: none;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(1.5px 0 #fff) drop-shadow(-1.5px 0 #fff) drop-shadow(0 1.5px #fff)
+    drop-shadow(0 -1.5px #fff);
+}
+
+/* It rocks while it cooks and breathes slowly while it sleeps. */
+@media (prefers-reduced-motion: no-preference) {
+  .mascot--cooking {
+    animation: rock 0.7s ease-in-out infinite alternate;
+  }
+
+  .mascot--asleep {
+    animation: breathe 1.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes rock {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+@keyframes breathe {
+  to {
+    scale: 1.03 0.97;
+  }
+}
+
 /* Sign in ---------------------------------------------------------------- */
 
 /* The strips that iPhones show around the page when it is pulled down or turned sideways. */
