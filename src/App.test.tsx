@@ -28,6 +28,12 @@ const ordersIn = (panel: string) =>
     .queryAllByText(/^Order #/)
     .map((title) => title.textContent.trim());
 
+/** The order numbers in one part of the pickup screen, such as ['1001', '1002 VIP']. */
+const numbersIn = (part: string) =>
+  within(screen.getByRole('region', { name: part }))
+    .queryAllByRole('listitem')
+    .map((number) => number.textContent.replace('VIP', ' VIP'));
+
 /** The names of the menu items on the page. */
 const menuItems = () =>
   within(screen.getByRole('region', { name: 'Menu items' }))
@@ -151,5 +157,15 @@ describe('running the kitchen', () => {
     waitSeconds(3);
     click('Manager');
     expect(ordersIn('COMPLETE')).toEqual(['Order #1001']);
+  });
+
+  it('shows the order numbers on the pickup screen', () => {
+    click('New Normal Order', 'New VIP Order', '+ Bot', 'Pickup');
+    expect(numbersIn('Preparing')).toEqual(['1002 VIP', '1001']);
+    expect(numbersIn('Ready to collect')).toEqual([]);
+
+    waitSeconds(10);
+    expect(numbersIn('Preparing')).toEqual(['1001']);
+    expect(numbersIn('Ready to collect')).toEqual(['1002 VIP']);
   });
 });

@@ -504,6 +504,7 @@ button:disabled {
   .nav-link {
     flex: 1;
     justify-content: center;
+    padding: 0;
   }
 }
 
@@ -1056,6 +1057,101 @@ button:disabled {
 @media (max-width: 359px) {
   .kitchen-hero__buttons .button {
     font-size: 13px;
+  }
+}
+
+/* Pickup screen ---------------------------------------------------------- */
+
+.pickup {
+  display: grid;
+  grid-template: auto 1fr / 2fr 3fr;
+  gap: 18px 16px;
+  flex: 1;
+  min-height: 80dvh;
+}
+
+.pickup header {
+  grid-column: 1 / -1;
+}
+
+.order-numbers {
+  padding: 26px 30px;
+  border-radius: 22px;
+  background: #1d1713;
+  color: #fff;
+}
+
+.order-numbers h2 {
+  margin-bottom: 14px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.order-numbers ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 12px;
+}
+
+.order-numbers li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.order-numbers .vip-tag {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+/* Ready to collect: bigger, on yellow. */
+.order-numbers:last-child {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.order-numbers:last-child ul {
+  grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
+}
+
+.order-numbers:last-child li {
+  font-size: 68px;
+}
+
+.order-numbers:last-child .vip-tag {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .pickup {
+    grid-template: none;
+    gap: 10px;
+    min-height: 0;
+  }
+
+  .order-numbers {
+    padding: 18px 16px;
+  }
+
+  .order-numbers ul {
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  }
+
+  .order-numbers li {
+    font-size: 30px;
+  }
+
+  .order-numbers:last-child ul {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .order-numbers:last-child li {
+    font-size: 44px;
   }
 }
 

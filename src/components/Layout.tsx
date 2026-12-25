@@ -8,6 +8,7 @@ const LINKS: Record<Page, { label: string; icon: IconName }> = {
   menu: { label: 'Menu', icon: 'menu' },
   orders: { label: 'My orders', icon: 'receipt' },
   kitchen: { label: 'Kitchen', icon: 'board' },
+  pickup: { label: 'Pickup', icon: 'screen' },
 };
 
 interface Props {

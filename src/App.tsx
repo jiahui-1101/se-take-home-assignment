@@ -8,6 +8,7 @@ import { type Action, initialState, type OrderType, reducer } from './orderContr
 import { KitchenPage } from './pages/KitchenPage';
 import { MenuPage } from './pages/MenuPage';
 import { MyOrdersPage } from './pages/MyOrdersPage';
+import { PickupPage } from './pages/PickupPage';
 import { SignInPage } from './pages/SignInPage';
 
 export function App() {
@@ -64,6 +65,7 @@ export function App() {
             />
           )}
           {page === 'orders' && <MyOrdersPage account={account} kitchen={kitchen} />}
+          {page === 'pickup' && <PickupPage kitchen={kitchen} />}
           {page === 'kitchen' && (
             <KitchenPage
               kitchen={kitchen}

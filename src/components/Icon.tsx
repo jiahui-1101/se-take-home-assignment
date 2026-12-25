@@ -23,6 +23,12 @@ const PATHS = {
   minus: <path d="M5 12h14" />,
   plus: <path d="M12 5v14M5 12h14" />,
   receipt: <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" />,
+  screen: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="11.5" rx="2" />
+      <path d="M12 16v4M8.5 20h7" />
+    </>
+  ),
   signOut: <path d="M14 4H6v16h8M10 12h11M17 8l4 4-4 4" />,
   user: (
     <>
