@@ -491,12 +491,23 @@ button:disabled {
 
 /* Menu ------------------------------------------------------------------- */
 
+.menu-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 18px;
+}
+
+.menu-page > * {
+  grid-column: 1 / -1;
+}
+
 .menu-hero {
+  grid-row: 2;
   display: flex;
-  justify-content: space-between;
-  gap: 24px;
+  flex-direction: column;
+  justify-content: flex-end;
   min-height: 372px;
-  padding: 20px;
+  padding: 30px 32px;
   border-radius: 22px;
   background:
     linear-gradient(90deg, rgb(0 0 0 / 0.85), transparent 46%),
@@ -504,13 +515,7 @@ button:disabled {
   color: #fff;
 }
 
-.menu-hero__text {
-  align-self: flex-end;
-  max-width: 280px;
-  padding: 0 0 10px 12px;
-}
-
-.menu-hero__text p {
+.menu-hero p {
   color: var(--yellow);
   font-size: 11px;
   font-weight: 700;
@@ -518,22 +523,29 @@ button:disabled {
   text-transform: uppercase;
 }
 
-.menu-hero__text h2 {
+.menu-hero h2 {
+  max-width: 270px;
   margin-top: 10px;
   font-size: 34px;
   line-height: 1.1;
   letter-spacing: -0.04em;
 }
 
+/* Sits on the right of the photo, in the same grid row. */
 .cart {
+  grid-area: 2 / 2;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  flex: 0 1 360px;
+  margin: 20px;
   padding: 20px 22px;
+  border: 1px solid var(--line);
   border-radius: 18px;
   background: #fff;
-  color: var(--ink);
+}
+
+.cart-link {
+  display: none;
 }
 
 .cart h2 {
@@ -563,7 +575,7 @@ button:disabled {
 .cart li {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .cart li > div:not(.stepper) {
@@ -591,6 +603,7 @@ button:disabled {
   place-items: center;
   width: 32px;
   height: 32px;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fff;
@@ -601,7 +614,7 @@ button:disabled {
 }
 
 .cart .stepper span {
-  min-width: 28px;
+  min-width: 26px;
   color: var(--ink);
   font-size: 14px;
   font-weight: 700;
@@ -695,6 +708,22 @@ button:disabled {
 }
 
 @media (max-width: 1000px) {
+  .menu-page {
+    grid-template-columns: minmax(0, 1fr) 368px;
+  }
+
+  .menu-hero {
+    padding: 24px 26px;
+    background:
+      linear-gradient(0deg, rgb(0 0 0 / 0.9) 12%, transparent 66%),
+      #000 url('/photos/menu-hero.jpg') calc(50% - 140px) 40% / auto 460px no-repeat;
+  }
+
+  .cart {
+    margin: 14px;
+    padding: 18px 16px;
+  }
+
   .menu-grid {
     gap: 10px;
   }
@@ -713,6 +742,45 @@ button:disabled {
 }
 
 @media (max-width: 640px) {
+  /* One column, with the cart below the food. */
+  .menu-page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .menu-hero {
+    min-height: 220px;
+    padding: 18px;
+    background:
+      linear-gradient(0deg, rgb(0 0 0 / 0.9) 10%, transparent 75%),
+      #000 url('/photos/menu-hero.jpg') 50% 32% / auto 360px no-repeat;
+  }
+
+  .cart {
+    position: relative;
+    margin: 0;
+  }
+
+  /* Stays at the bottom of the screen, then slides behind the cart when that comes into view. */
+  .cart-link {
+    position: sticky;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 54px;
+    margin-bottom: -68px;
+    padding: 0 18px;
+    border: 2px solid #fff;
+    border-radius: 18px;
+    background: #111;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
   .categories {
     gap: 6px;
   }
@@ -726,6 +794,12 @@ button:disabled {
 
   .menu-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 359px) {
+  .cart .thumbnail {
+    display: none;
   }
 }
 
@@ -977,23 +1051,6 @@ button:disabled {
     width: 100%;
     max-width: 440px;
     padding: 28px 24px;
-  }
-
-  .menu-hero {
-    flex-direction: column;
-    padding: 14px;
-    background:
-      linear-gradient(180deg, transparent 90px, #000 320px),
-      #000 url('/photos/menu-hero.jpg') 50% -50px / auto 420px no-repeat;
-  }
-
-  .menu-hero__text {
-    align-self: flex-start;
-    padding: 200px 6px 0;
-  }
-
-  .cart {
-    flex: none;
   }
 
   .stepper button {

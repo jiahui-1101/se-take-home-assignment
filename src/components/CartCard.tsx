@@ -13,7 +13,7 @@ export function CartCard({ cart, isVip, onCartChange, onPlaceOrder }: Props) {
   const count = countItems(cart);
 
   return (
-    <section className="cart" aria-label="Your order">
+    <section id="cart" className="cart" aria-label="Your order">
       <h2>
         Your order
         <span>{count === 1 ? '1 item' : `${count} items`}</span>

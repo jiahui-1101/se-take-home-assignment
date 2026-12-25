@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Account } from '../accounts';
-import { addItem } from '../cart';
+import { addItem, totalPrice } from '../cart';
 import { CartCard } from '../components/CartCard';
 import { CATEGORIES, type Category, formatPrice, MENU, type OrderLine } from '../menu';
 
@@ -16,23 +16,15 @@ export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
   const items = MENU.filter((item) => category === 'All' || item.category === category);
 
   return (
-    <>
+    <div className="menu-page">
       <header>
         <p className="eyebrow">Menu</p>
         <h1>What are you having, {account.name}?</h1>
       </header>
 
       <div className="menu-hero">
-        <div className="menu-hero__text">
-          <p>Cooked by bots</p>
-          <h2>10 seconds on the grill.</h2>
-        </div>
-        <CartCard
-          cart={cart}
-          isVip={account.role === 'VIP'}
-          onCartChange={onCartChange}
-          onPlaceOrder={onPlaceOrder}
-        />
+        <p>Cooked by bots</p>
+        <h2>10 seconds on the grill.</h2>
       </div>
 
       <div className="categories" role="group" aria-label="Categories">
@@ -67,6 +59,21 @@ export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
           );
         })}
       </section>
-    </>
+
+      {/* Only on phones, where the cart is below the food. */}
+      {cart.length > 0 && (
+        <a className="cart-link" href="#cart">
+          View your order
+          <span>{formatPrice(totalPrice(cart))}</span>
+        </a>
+      )}
+
+      <CartCard
+        cart={cart}
+        isVip={account.role === 'VIP'}
+        onCartChange={onCartChange}
+        onPlaceOrder={onPlaceOrder}
+      />
+    </div>
   );
 }
