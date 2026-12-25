@@ -11,6 +11,10 @@ is kept in memory.
 | --- | --- | --- |
 | ![Sign-in page](docs/sign-in.jpg) | ![Menu page with a cart](docs/menu.jpg) | ![Kitchen board](docs/kitchen.jpg) |
 
+It fits phones, tablets and laptops, from 320px wide:
+
+![Sign-in, menu, cart bar and kitchen on a phone](docs/phones.jpg)
+
 ## Try it
 
 Tap a demo account on the sign-in page, or type its details. The password is
@@ -47,6 +51,7 @@ npm run build  # type check and production build
 | `src/pages/` | One file for each page |
 | `src/menu.ts`, `src/cart.ts` | Food and prices, and adding or removing items |
 | `src/accounts.ts`, `src/navigation.ts` | Demo accounts, and the pages each role can open |
+| `src/styles.css` | All the styling. The first lines list the screen widths it adapts to |
 
 1. A button sends an action, such as `ADD_ORDER`, to the reducer.
 2. The reducer applies it, then gives pending orders to any idle bots. This
