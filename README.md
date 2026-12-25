@@ -1,64 +1,79 @@
-## FeedMe Software Engineer Take Home Assignment
-Below is a take home assignment before the interview of the position. You are required to
-1. Understand the situation and use case. You may contact the interviewer for further clarification.
-2. implement the requirement with **either frontend or backend components**.
-3. Complete the requirement with **AI** if possible, but perform your own testing.
-4. Provide documentation for the any part that you think is needed.
-5. Bring the source code and functioning prototype to the interview session.
+# Order controller
 
-### Situation
-McDonald is transforming their business during COVID-19. They wish to build the automated cooking bots to reduce workforce and increase their efficiency. As one of the software engineer in the project. You task is to create an order controller which handle the order control flow. 
+Normal and VIP orders come in, cooking bots take them one at a time, and each
+order is complete after 10 seconds. Built with React and TypeScript. Everything
+is kept in memory.
 
-### User Story
-As below is part of the user story:
-1. As McDonald's normal customer, after I submitted my order, I wish to see my order flow into "PENDING" area. After the cooking bot process my order, I want to see it flow into to "COMPLETE" area.
-2. As McDonald's VIP member, after I submitted my order, I want my order being process first before all order by normal customer.  However if there's existing order from VIP member, my order should queue behind his/her order.
-3. As McDonald's manager, I want to increase or decrease number of cooking bot available in my restaurant. When I increase a bot, it should immediately process any pending order. When I decrease a bot, the processing order should remain un-process.
-4. As McDonald bot, it can only pickup and process 1 order at a time, each order required 10 seconds to complete process.
+- **Live app:** https://feedme-order-controller.vercel.app
+- **Original brief:** [ASSIGNMENT.md](ASSIGNMENT.md) (frontend option)
 
-### Requirements
-1. When "New Normal Order" clicked, a new order should show up "PENDING" Area.
-2. When "New VIP Order" clicked, a new order should show up in "PENDING" Area. It should place in-front of all existing "Normal" order but behind of all existing "VIP" order.
-3. The order number should be unique and increasing.
-4. When "+ Bot" clicked, a bot should be created and start processing the order inside "PENDING" area. after 10 seconds picking up the order, the order should move to "COMPLETE" area. Then the bot should start processing another order if there is any left in "PENDING" area.
-5. If there is no more order in the "PENDING" area, the bot should become IDLE until a new order come in.
-6. When "- Bot" clicked, the newest bot should be destroyed. If the bot is processing an order, it should also stop the process. The order should return to its original position in the "PENDING" area (maintaining VIP/Normal order priority).
-7. No data persistance is needed for this prototype, you may perform all the process inside memory.
+| Sign in | Menu | Kitchen |
+| --- | --- | --- |
+| ![Sign-in page](docs/sign-in.jpg) | ![Menu page with a cart](docs/menu.jpg) | ![Kitchen board](docs/kitchen.jpg) |
 
-### Functioning Prototype
-You must implement **either** frontend or backend components as described below:
+## Try it
 
-#### 1. Frontend
-- You are free to use **any framework and programming language** of your choice
-- The UI application must be compiled, deployed and hosted on any publicly accessible web platform
-- Must provide a user interface that demonstrates all the requirements listed above
-- Should allow users to interact with the McDonald's order management system
+Tap a demo account on the sign-in page, or type its details. The password is
+`demo123` for all three.
 
-#### 2. Backend
-- You must use **either Go (Golang) or Node.js** for the backend implementation
-- The backend must be a CLI application that can be executed in GitHub Actions
-- Must implement the following scripts in the `script` directory:
-  - `test.sh`: Contains unit test execution steps
-  - `build.sh`: Contains compilation steps for the CLI application
-  - `run.sh`: Contains execution steps that run the CLI application
-- The CLI application result must be printed to `result.txt`
-- The `result.txt` output must include timestamps in `HH:MM:SS` format to track order completion times
-- Must follow **GitHub Flow**: Create a Pull Request with your changes to this repository
-- Ensure all GitHub Action checks pass successfully
-- **Note**: An interactive CLI implementation is compulsory for the next round of interview. Candidates should be prepared to demonstrate interactive command handling.
+| Username | Who | What they can do |
+| --- | --- | --- |
+| `manager` | Mei, manager | Use the kitchen board: **New Normal Order**, **New VIP Order**, **+ Bot**, **- Bot** |
+| `customer` | Ben, customer | Order from the menu and follow the order |
+| `vip` | Aisyah, VIP member | The same, but their orders go ahead of normal ones |
 
-#### Submission Requirements
-- Fork this repository and implement your solution with either frontend or backend
-- **Frontend option**: Deploy to a publicly accessible URL using any technology stack
-- **Backend option**: Must be implemented in Go or Node.js and work within the GitHub Actions environment
-  - Follow GitHub Flow process with Pull Request submission
-  - All tests in `test.sh` must pass
-  - The `result.txt` file must contain meaningful output from your CLI application
-  - All output must include timestamps in `HH:MM:SS` format to track order completion times
-  - Submit a Pull Request and ensure the `backend-verify-result` workflow passes
-- Provide documentation for any part that you think is needed
+For the whole flow, sign in as the manager and add a bot, sign out, then order as
+Ben or Aisyah. Orders and bots stay when you switch accounts, and reset when you
+reload the page.
 
-### Tips on completing this task
-- Testing, testing and testing. Make sure the prototype is functioning and meeting all the requirements.
-- Utilize coding agent to complete the assignment scope your working hour within 1 hour, do not over engineer it. However, ensure you read and understand what your code doing and apply good engineering practice.
-- Complete the implementation as clean as possible, clean code is a strong plus point, do not bring in all the fancy tech stuff.
+## Run it
+
+Needs Node.js 22.22.2+ or 24.15+.
+
+```sh
+npm install
+npm run dev    # start locally
+npm test       # unit and page tests
+npm run build  # type check and production build
+```
+
+## How it works
+
+| File | What it does |
+| --- | --- |
+| `src/orderController.ts` | Every order and bot rule, as a pure reducer |
+| `src/App.tsx` | Holds the state (kitchen, account, page, cart) and passes it to the pages |
+| `src/components/BotTimer.tsx` | The 10-second timer, one for each bot |
+| `src/pages/` | One file for each page |
+| `src/menu.ts`, `src/cart.ts` | Food and prices, and adding or removing items |
+| `src/accounts.ts`, `src/navigation.ts` | Demo accounts, and the pages each role can open |
+
+1. A button sends an action, such as `ADD_ORDER`, to the reducer.
+2. The reducer applies it, then gives pending orders to any idle bots. This
+   happens after every action, so a bot never sits idle while an order waits.
+3. When a bot gets an order, its `BotTimer` sends `COMPLETE_ORDER` after 10
+   seconds. Removing the bot cancels the timer.
+
+**Queue position:** pending orders are sorted by priority (VIP first), then by
+order number. Order numbers only go up, so the same rule places new orders and
+puts an order from a removed bot back in its original position.
+
+## Choices the brief leaves open
+
+- A new VIP order does not interrupt a normal order that is already cooking.
+- An order returned by a removed bot cooks for the full 10 seconds next time.
+- If an older bot is idle when the newest one is removed, it takes the returned
+  order straight away.
+- An order being cooked is shown on its bot, not under PENDING.
+
+## Good to know
+
+- Sign-in is for the demo only. There is no server, so the accounts can be read in
+  the page's code.
+- Browsers slow down timers in background tabs, so an order can finish late if the
+  tab stays hidden.
+- "Bun & Bot" is a made-up name, so that a public sign-in page does not pass for a
+  real restaurant's.
+- The `scripts` folder and the GitHub workflow belong to the backend option and
+  are unchanged.
+- Photos are from [Unsplash](https://unsplash.com/license).
