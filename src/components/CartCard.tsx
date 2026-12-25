@@ -1,4 +1,5 @@
 import { addItem, countItems, removeItem, totalPrice } from '../cart';
+import { useLanguage } from '../language';
 import { formatPrice, type OrderLine } from '../menu';
 import { Icon } from './Icon';
 
@@ -10,17 +11,18 @@ interface Props {
 }
 
 export function CartCard({ cart, isVip, onCartChange, onPlaceOrder }: Props) {
+  const { text } = useLanguage();
   const count = countItems(cart);
 
   return (
-    <section id="cart" className="cart" aria-label="Your order">
+    <section id="cart" className="cart" aria-label={text.cart.title}>
       <h2>
-        Your order
-        <span>{count === 1 ? '1 item' : `${count} items`}</span>
+        {text.cart.title}
+        <span>{text.cart.count(count)}</span>
       </h2>
 
       {count === 0 ? (
-        <p className="cart__empty">Nothing here yet. Add something from the menu.</p>
+        <p className="cart__empty">{text.cart.empty}</p>
       ) : (
         <ul>
           {cart.map(({ item, quantity }) => (
@@ -32,14 +34,14 @@ export function CartCard({ cart, isVip, onCartChange, onPlaceOrder }: Props) {
               </div>
               <div className="stepper">
                 <button
-                  aria-label={`Remove one ${item.name}`}
+                  aria-label={text.cart.removeOne(item.name)}
                   onClick={() => onCartChange(removeItem(cart, item))}
                 >
                   <Icon name="minus" size={14} />
                 </button>
                 <span>{quantity}</span>
                 <button
-                  aria-label={`Add one more ${item.name}`}
+                  aria-label={text.cart.addOne(item.name)}
                   onClick={() => onCartChange(addItem(cart, item))}
                 >
                   <Icon name="plus" size={14} />
@@ -51,11 +53,11 @@ export function CartCard({ cart, isVip, onCartChange, onPlaceOrder }: Props) {
       )}
 
       <div className="cart__total">
-        <span>Total</span>
+        <span>{text.cart.total}</span>
         <strong>{formatPrice(totalPrice(cart))}</strong>
       </div>
       <button className="button button--primary" disabled={count === 0} onClick={onPlaceOrder}>
-        {isVip ? 'Place VIP order' : 'Place order'}
+        {isVip ? text.cart.placeVipOrder : text.cart.placeOrder}
       </button>
     </section>
   );

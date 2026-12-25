@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useLanguage } from '../language';
 import type { OrderLine } from '../menu';
 import type { Order } from '../orderController';
 
@@ -13,6 +14,8 @@ interface Props {
 }
 
 export function OrderCard({ order, picture, aside, children }: Props) {
+  const { text } = useLanguage();
+
   return (
     <li className="card">
       <div className="card__row">
@@ -20,7 +23,8 @@ export function OrderCard({ order, picture, aside, children }: Props) {
         <div className="card__text">
           <div className="card__title">
             <strong>
-              Order #{order.id} {order.type === 'VIP' && <span className="vip-tag">VIP</span>}
+              {text.board.order(order.id)}{' '}
+              {order.type === 'VIP' && <span className="vip-tag">VIP</span>}
             </strong>
             <span className="card__aside">{aside}</span>
           </div>

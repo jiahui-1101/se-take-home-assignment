@@ -3,6 +3,7 @@ import { Mascot } from '../components/Mascot';
 import { OrderCard } from '../components/OrderCard';
 import { OrderPanel } from '../components/OrderPanel';
 import { formatTime } from '../formatTime';
+import { useLanguage } from '../language';
 import type { KitchenState, OrderType } from '../orderController';
 
 interface Props {
@@ -14,41 +15,54 @@ interface Props {
 
 /** The manager's board: every order, every bot, and the buttons that control them. */
 export function KitchenPage({ kitchen, onAddOrder, onAddBot, onRemoveBot }: Props) {
+  const { text } = useLanguage();
   const { pending, bots, completed } = kitchen;
   const cookingCount = bots.filter((bot) => bot.cooking).length;
 
   return (
     <>
       <header className="kitchen-hero">
-        <p className="eyebrow">Kitchen</p>
-        <h1>{bots.length === 0 ? 'No bots yet' : `${cookingCount} of ${bots.length} bots cooking`}</h1>
+        <p className="eyebrow">{text.pages.kitchen}</p>
+        <h1>
+          {bots.length === 0
+            ? text.kitchen.noBots
+            : text.kitchen.botsCooking(cookingCount, bots.length)}
+        </h1>
         <div className="kitchen-hero__buttons">
           <button className="button button--light" onClick={() => onAddOrder('NORMAL')}>
-            New Normal Order
+            {text.kitchen.newNormalOrder}
           </button>
           <button className="button button--primary" onClick={() => onAddOrder('VIP')}>
-            New VIP Order
+            {text.kitchen.newVipOrder}
           </button>
           <button className="button button--outline" onClick={onAddBot}>
-            + Bot
+            {text.kitchen.addBot}
           </button>
           <button className="button button--outline" onClick={onRemoveBot} disabled={bots.length === 0}>
-            - Bot
+            {text.kitchen.removeBot}
           </button>
         </div>
         <Mascot mood={cookingCount > 0 ? 'cooking' : 'asleep'} />
       </header>
 
       <div className="board">
-        <OrderPanel title="PENDING" count={pending.length} emptyText="No orders waiting.">
+        <OrderPanel
+          title={text.board.pending}
+          count={pending.length}
+          emptyText={text.board.nonePending}
+        >
           {pending.map((order) => (
-            <OrderCard key={order.id} order={order} aside={order.customer} />
+            <OrderCard
+              key={order.id}
+              order={order}
+              aside={order.customer ?? text.kitchen.counter}
+            />
           ))}
         </OrderPanel>
 
-        <OrderPanel title="BOTS" count={bots.length} emptyText="Add a bot to start cooking.">
+        <OrderPanel title={text.board.bots} count={bots.length} emptyText={text.board.noBots}>
           {bots.map((bot) => {
-            const name = <span className="bot-name">Bot {bot.id}</span>;
+            const name = <span className="bot-name">{text.kitchen.bot(bot.id)}</span>;
             return bot.cooking ? (
               <OrderCard
                 key={bot.id}
@@ -62,13 +76,17 @@ export function KitchenPage({ kitchen, onAddOrder, onAddBot, onRemoveBot }: Prop
               <li key={bot.id} className="card card--idle">
                 <Mascot mood="asleep" />
                 {name}
-                IDLE
+                {text.kitchen.idle}
               </li>
             );
           })}
         </OrderPanel>
 
-        <OrderPanel title="COMPLETE" count={completed.length} emptyText="No finished orders yet.">
+        <OrderPanel
+          title={text.board.complete}
+          count={completed.length}
+          emptyText={text.board.noneComplete}
+        >
           {completed.map((order) => (
             <OrderCard key={order.id} order={order} aside={formatTime(order.completedAt)} />
           ))}

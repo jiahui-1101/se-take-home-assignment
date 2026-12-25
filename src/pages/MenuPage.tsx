@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Account } from '../accounts';
 import { addItem, totalPrice } from '../cart';
 import { CartCard } from '../components/CartCard';
+import { useLanguage } from '../language';
 import { CATEGORIES, type Category, formatPrice, MENU, type OrderLine } from '../menu';
 
 interface Props {
@@ -12,30 +13,31 @@ interface Props {
 }
 
 export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
+  const { text } = useLanguage();
   const [category, setCategory] = useState<Category | 'All'>('All');
   const items = MENU.filter((item) => category === 'All' || item.category === category);
 
   return (
     <div className="menu-page">
       <header>
-        <p className="eyebrow">Menu</p>
-        <h1>What are you having, {account.name}?</h1>
+        <p className="eyebrow">{text.pages.menu}</p>
+        <h1>{text.menu.title(account.name)}</h1>
       </header>
 
       <div className="menu-hero">
-        <p>Cooked by bots</p>
-        <h2>10 seconds on the grill.</h2>
+        <p>{text.menu.slogan}</p>
+        <h2>{text.menu.promise}</h2>
       </div>
 
-      <div className="categories" role="group" aria-label="Categories">
+      <div className="categories" role="group" aria-label={text.menu.categories}>
         {(['All', ...CATEGORIES] as const).map((name) => (
           <button key={name} aria-pressed={name === category} onClick={() => setCategory(name)}>
-            {name}
+            {text.menu.categoryNames[name]}
           </button>
         ))}
       </div>
 
-      <section className="menu-grid" aria-label="Menu items">
+      <section className="menu-grid" aria-label={text.menu.items}>
         {items.map((item) => {
           const quantity = cart.find((line) => line.item.id === item.id)?.quantity;
           return (
@@ -45,15 +47,15 @@ export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
                 <h3>{item.name}</h3>
                 <p>
                   {formatPrice(item.price)}
-                  {quantity && ` · ${quantity} added`}
+                  {quantity && ` · ${text.menu.added(quantity)}`}
                 </p>
               </div>
               <button
                 className="button button--primary"
-                aria-label={`Add ${item.name}`}
+                aria-label={text.menu.addItem(item.name)}
                 onClick={() => onCartChange(addItem(cart, item))}
               >
-                Add
+                {text.menu.add}
               </button>
             </article>
           );
@@ -63,7 +65,7 @@ export function MenuPage({ account, cart, onCartChange, onPlaceOrder }: Props) {
       {/* Only on phones, where the cart is below the food. */}
       {cart.length > 0 && (
         <a className="cart-link" href="#cart">
-          View your order
+          {text.menu.viewOrder}
           <span>{formatPrice(totalPrice(cart))}</span>
         </a>
       )}

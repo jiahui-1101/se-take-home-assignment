@@ -1,5 +1,6 @@
 import { Icon } from '../components/Icon';
 import { Mascot } from '../components/Mascot';
+import { useLanguage } from '../language';
 import type { KitchenState, Order } from '../orderController';
 
 /** Older orders have been collected by now, so they leave the screen. */
@@ -13,6 +14,7 @@ interface Props {
 
 /** The screen above the counter, where customers look for their order number. */
 export function PickupPage({ kitchen, soundOn, onToggleSound }: Props) {
+  const { text } = useLanguage();
   const cooking = kitchen.bots.flatMap((bot) => bot.cooking?.order ?? []);
   const ready = kitchen.completed.slice(0, MAX_READY);
 
@@ -20,24 +22,24 @@ export function PickupPage({ kitchen, soundOn, onToggleSound }: Props) {
     <div className="pickup">
       <header className="pickup__header">
         <div>
-          <p className="eyebrow">Pickup screen</p>
-          <h1>Look for your number</h1>
+          <p className="eyebrow">{text.pickup.eyebrow}</p>
+          <h1>{text.pickup.title}</h1>
           <button
             className={`button ${soundOn ? 'button--light' : 'button--primary'}`}
             onClick={onToggleSound}
           >
             <Icon name={soundOn ? 'sound' : 'mute'} />
-            {soundOn ? 'Turn off sound' : 'Turn on sound'}
+            {soundOn ? text.pickup.turnOffSound : text.pickup.turnOnSound}
           </button>
         </div>
         <Mascot mood={cooking.length > 0 ? 'cooking' : ready.length > 0 ? 'ready' : 'asleep'} />
       </header>
       <OrderNumbers
-        title="Preparing"
+        title={text.pickup.preparing}
         orders={[...cooking, ...kitchen.pending]}
-        emptyText="No orders right now."
+        emptyText={text.pickup.nonePreparing}
       />
-      <OrderNumbers title="Ready to collect" orders={ready} emptyText="Nothing to collect yet." />
+      <OrderNumbers title={text.pickup.ready} orders={ready} emptyText={text.pickup.noneReady} />
     </div>
   );
 }

@@ -17,12 +17,6 @@ export const DEMO_ACCOUNTS: Account[] = [
   { username: 'manager', password: 'demo123', name: 'Mei', role: 'MANAGER' },
 ];
 
-export const ROLE_NAMES: Record<Role, string> = {
-  CUSTOMER: 'Customer',
-  VIP: 'VIP member',
-  MANAGER: 'Manager',
-};
-
 /** Returns the matching account, or undefined when the details are wrong. */
 export function findAccount(username: string, password: string): Account | undefined {
   return DEMO_ACCOUNTS.find(

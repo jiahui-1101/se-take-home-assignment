@@ -1,14 +1,15 @@
 import { type ReactNode, useEffect } from 'react';
-import { type Account, ROLE_NAMES } from '../accounts';
+import type { Account } from '../accounts';
+import { useLanguage } from '../language';
 import { type Page, PAGES } from '../navigation';
 import { Icon, type IconName } from './Icon';
 import { Logo } from './Logo';
 
-const LINKS: Record<Page, { label: string; icon: IconName }> = {
-  menu: { label: 'Menu', icon: 'menu' },
-  orders: { label: 'My orders', icon: 'receipt' },
-  kitchen: { label: 'Kitchen', icon: 'board' },
-  pickup: { label: 'Pickup', icon: 'screen' },
+const PAGE_ICONS: Record<Page, IconName> = {
+  menu: 'menu',
+  orders: 'receipt',
+  kitchen: 'board',
+  pickup: 'screen',
 };
 
 interface Props {
@@ -21,6 +22,8 @@ interface Props {
 
 /** The side menu around every page once someone is signed in. */
 export function Layout({ account, page, onNavigate, onSignOut, children }: Props) {
+  const { text } = useLanguage();
+
   // A new page opens at its top, however far down the last one was scrolled.
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -30,7 +33,7 @@ export function Layout({ account, page, onNavigate, onSignOut, children }: Props
     <div className="layout">
       <aside className="sidebar">
         <Logo />
-        <nav aria-label="Main">
+        <nav aria-label={text.mainMenu}>
           {PAGES[account.role].map((name) => (
             <button
               key={name}
@@ -38,17 +41,17 @@ export function Layout({ account, page, onNavigate, onSignOut, children }: Props
               aria-current={name === page ? 'page' : undefined}
               onClick={() => onNavigate(name)}
             >
-              <Icon name={LINKS[name].icon} size={18} />
-              {LINKS[name].label}
+              <Icon name={PAGE_ICONS[name]} size={18} />
+              {text.pages[name]}
             </button>
           ))}
         </nav>
         <div className="sidebar__account">
           <div>
             <strong>{account.name}</strong>
-            <span>{ROLE_NAMES[account.role]}</span>
+            <span>{text.roles[account.role]}</span>
           </div>
-          <button className="icon-button" aria-label="Sign out" onClick={onSignOut}>
+          <button className="icon-button" aria-label={text.signOut} onClick={onSignOut}>
             <Icon name="signOut" size={18} />
           </button>
         </div>

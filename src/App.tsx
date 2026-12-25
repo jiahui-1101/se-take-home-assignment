@@ -3,6 +3,7 @@ import type { Account } from './accounts';
 import { announce, stopAnnouncing } from './announce';
 import { BotTimer } from './components/BotTimer';
 import { Layout } from './components/Layout';
+import { useLanguage } from './language';
 import { MENU, type OrderLine } from './menu';
 import { type Page, PAGES } from './navigation';
 import { type Action, type Bot, initialState, type OrderType, reducer } from './orderController';
@@ -13,6 +14,8 @@ import { PickupPage } from './pages/PickupPage';
 import { SignInPage } from './pages/SignInPage';
 
 export function App() {
+  const { text } = useLanguage();
+
   // The kitchen lives here, above the sign-in, so it keeps running when people
   // change page or sign out and in as someone else.
   const [kitchen, dispatch] = useReducer(reducer, initialState);
@@ -43,18 +46,18 @@ export function App() {
   /** The manager's quick order buttons take one item, a different one each time. */
   function addCounterOrder(orderType: OrderType) {
     const item = MENU[kitchen.nextOrderId % MENU.length];
-    send({ type: 'ADD_ORDER', orderType, items: [{ item, quantity: 1 }], customer: 'Counter' });
+    send({ type: 'ADD_ORDER', orderType, items: [{ item, quantity: 1 }], customer: null });
   }
 
   /** Once the sound is on, it calls out orders on every page, like a real restaurant's speaker. */
   function completeOrder(bot: Bot) {
     send({ type: 'COMPLETE_ORDER', botId: bot.id });
-    if (soundOn && bot.cooking) announce(`Order ${bot.cooking.order.id} is ready`);
+    if (soundOn && bot.cooking) announce(text.pickup.orderIsReady(bot.cooking.order.id));
   }
 
   function toggleSound() {
     if (soundOn) stopAnnouncing();
-    else announce('Sound is on');
+    else announce(text.pickup.soundIsOn);
     setSoundOn(!soundOn);
   }
 

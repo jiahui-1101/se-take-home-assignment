@@ -1,8 +1,9 @@
 import { type SubmitEvent, useState } from 'react';
-import { type Account, DEMO_ACCOUNTS, findAccount, type Role, ROLE_NAMES } from '../accounts';
+import { type Account, DEMO_ACCOUNTS, findAccount, type Role } from '../accounts';
 import { Icon, type IconName } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { Mascot } from '../components/Mascot';
+import { useLanguage } from '../language';
 
 const ROLE_ICONS: Record<Role, IconName> = {
   CUSTOMER: 'user',
@@ -11,16 +12,17 @@ const ROLE_ICONS: Record<Role, IconName> = {
 };
 
 export function SignInPage({ onSignIn }: { onSignIn: (account: Account) => void }) {
+  const { text } = useLanguage();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [isWrong, setIsWrong] = useState(false);
   const [isTypingPassword, setIsTypingPassword] = useState(false);
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
     const account = findAccount(username, password);
     if (account) onSignIn(account);
-    else setError('Username or password is incorrect.');
+    else setIsWrong(true);
   }
 
   return (
@@ -30,45 +32,45 @@ export function SignInPage({ onSignIn }: { onSignIn: (account: Account) => void 
       <div className="sign-in__story">
         <Logo />
         <div>
-          <p className="eyebrow">Burgers by robots</p>
-          <h2>Hot food, cooked by bots.</h2>
-          <p>Order from the menu, then watch it move from pending to complete.</p>
+          <p className="eyebrow">{text.signIn.slogan}</p>
+          <h2>{text.signIn.promise}</h2>
+          <p>{text.signIn.story}</p>
         </div>
       </div>
 
       <main className="sign-in__card">
         <Mascot mood={isTypingPassword ? 'hiding' : 'ready'} />
-        <p className="eyebrow">Account access</p>
-        <h1>Sign in</h1>
-        <p>Enter your username and password to continue.</p>
+        <p className="eyebrow">{text.signIn.eyebrow}</p>
+        <h1>{text.signIn.title}</h1>
+        <p>{text.signIn.intro}</p>
 
         <form onSubmit={handleSubmit}>
-          {error && (
+          {isWrong && (
             <p className="sign-in__error" role="alert">
-              {error}
+              {text.signIn.error}
             </p>
           )}
-          <label htmlFor="username">Username</label>
+          <label htmlFor="username">{text.signIn.username}</label>
           <div className="field">
             <Icon name="user" />
             <input
               id="username"
               autoComplete="username"
               autoCapitalize="none"
-              placeholder="Enter your username"
+              placeholder={text.signIn.usernameHint}
               value={username}
               onChange={(event) => setUsername(event.target.value)}
               required
             />
           </div>
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password">{text.signIn.password}</label>
           <div className="field">
             <Icon name="lock" />
             <input
               id="password"
               type="password"
               autoComplete="current-password"
-              placeholder="Enter your password"
+              placeholder={text.signIn.passwordHint}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               onFocus={() => setIsTypingPassword(true)}
@@ -77,17 +79,17 @@ export function SignInPage({ onSignIn }: { onSignIn: (account: Account) => void 
             />
           </div>
           <button className="button button--primary" type="submit">
-            Sign in
+            {text.signIn.title}
             <Icon name="arrow" size={18} />
           </button>
         </form>
 
         <div className="demo-accounts">
-          <p>Just looking? Use a demo account.</p>
+          <p>{text.signIn.demo}</p>
           {DEMO_ACCOUNTS.map((account) => (
             <button key={account.username} onClick={() => onSignIn(account)}>
               <Icon name={ROLE_ICONS[account.role]} />
-              {ROLE_NAMES[account.role]}
+              {text.roles[account.role]}
             </button>
           ))}
         </div>

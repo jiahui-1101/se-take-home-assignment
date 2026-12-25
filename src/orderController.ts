@@ -13,8 +13,8 @@ export interface Order {
   id: number;
   type: OrderType;
   items: OrderLine[];
-  /** Name of the person who placed it. */
-  customer: string;
+  /** Who placed it, or null when the manager added it at the counter. */
+  customer: string | null;
 }
 
 export interface CompletedOrder extends Order {
@@ -39,7 +39,7 @@ export interface KitchenState {
 }
 
 export type Action =
-  | { type: 'ADD_ORDER'; orderType: OrderType; items: OrderLine[]; customer: string }
+  | { type: 'ADD_ORDER'; orderType: OrderType; items: OrderLine[]; customer: string | null }
   | { type: 'ADD_BOT' }
   | { type: 'REMOVE_BOT' }
   | { type: 'COMPLETE_ORDER'; botId: number };
