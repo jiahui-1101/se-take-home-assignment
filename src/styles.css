@@ -176,6 +176,15 @@ button:disabled {
   opacity: 0.8;
 }
 
+/* Chinese characters fill their whole square: no tightening, and nothing too small. */
+:root:lang(zh) :is(h1, h2, h3, .news strong) {
+  letter-spacing: normal;
+}
+
+:root:lang(zh) :is(.eyebrow, .menu-hero p) {
+  font-size: 13px;
+}
+
 /* The white edge makes it a sticker, so that it also stands out on dark backgrounds. */
 .mascot {
   display: block;

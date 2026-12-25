@@ -237,8 +237,8 @@ describe('choosing a language', () => {
 
   it('changes orders that are already in the kitchen', () => {
     click('Manager', 'Menu', 'Add Golden Fries', 'Place order');
-    chooseLanguage('ms');
-    expect(screen.getByText('Kentang Goreng')).toBeTruthy();
-    expect(screen.getByRole('region', { name: 'MENUNGGU' })).toBeTruthy();
+    chooseLanguage('zh');
+    const pending = screen.getByRole('region', { name: '等待中' });
+    expect(within(pending).getByText('黄金薯条')).toBeTruthy();
   });
 });

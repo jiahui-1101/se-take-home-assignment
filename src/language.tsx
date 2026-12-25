@@ -1,9 +1,10 @@
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
 import { en } from './text/en';
 import { ms } from './text/ms';
+import { zh } from './text/zh';
 
 /** To add a language, translate en.ts, add it here, and name the food in menu.ts. */
-export const TEXTS = { en, ms };
+export const TEXTS = { en, ms, zh };
 
 export type Language = keyof typeof TEXTS;
 
