@@ -3,11 +3,13 @@ import type { Order } from '../orderController';
 
 interface Props {
   order: Order;
-  /** Shown on the right, such as the bot's name. */
+  /** Shown on the right, such as the bot's name or the finishing time. */
   aside?: ReactNode;
+  /** Shown underneath, such as the cooking progress. */
+  children?: ReactNode;
 }
 
-export function OrderCard({ order, aside }: Props) {
+export function OrderCard({ order, aside, children }: Props) {
   return (
     <li className="card">
       <div className="card__row">
@@ -18,6 +20,7 @@ export function OrderCard({ order, aside }: Props) {
         </div>
         <span className="card__aside">{aside}</span>
       </div>
+      {children}
     </li>
   );
 }

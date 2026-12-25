@@ -1,6 +1,8 @@
+import { CookingProgress } from '../components/CookingProgress';
 import { Icon } from '../components/Icon';
 import { OrderCard } from '../components/OrderCard';
 import { OrderPanel } from '../components/OrderPanel';
+import { formatTime } from '../formatTime';
 import type { KitchenState, OrderType } from '../orderController';
 
 interface Props {
@@ -12,7 +14,7 @@ interface Props {
 
 /** The manager's board: every order, every bot, and the buttons that control them. */
 export function KitchenPage({ kitchen, onAddOrder, onAddBot, onRemoveBot }: Props) {
-  const { pending, bots } = kitchen;
+  const { pending, bots, completed } = kitchen;
   const cookingCount = bots.filter((bot) => bot.cooking).length;
 
   return (
@@ -52,7 +54,9 @@ export function KitchenPage({ kitchen, onAddOrder, onAddBot, onRemoveBot }: Prop
               </span>
             );
             return bot.cooking ? (
-              <OrderCard key={bot.id} order={bot.cooking} aside={name} />
+              <OrderCard key={bot.id} order={bot.cooking.order} aside={name}>
+                <CookingProgress startedAt={bot.cooking.startedAt} />
+              </OrderCard>
             ) : (
               <li key={bot.id} className="card card--idle">
                 {name}
@@ -60,6 +64,12 @@ export function KitchenPage({ kitchen, onAddOrder, onAddBot, onRemoveBot }: Prop
               </li>
             );
           })}
+        </OrderPanel>
+
+        <OrderPanel title="COMPLETE" count={completed.length} emptyText="No finished orders yet.">
+          {completed.map((order) => (
+            <OrderCard key={order.id} order={order} aside={formatTime(order.completedAt)} />
+          ))}
         </OrderPanel>
       </div>
     </>

@@ -1,15 +1,21 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 
 beforeEach(() => {
+  vi.useFakeTimers();
   render(<App />);
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 const click = (...names: string[]) =>
   names.forEach((name) => fireEvent.click(screen.getByRole('button', { name })));
+
+const waitSeconds = (seconds: number) => act(() => vi.advanceTimersByTime(seconds * 1000));
 
 /** The orders shown in one panel, top to bottom, such as ['Order #1001']. */
 const ordersIn = (panel: string) =>
@@ -23,17 +29,35 @@ describe('running the kitchen', () => {
     expect(ordersIn('PENDING')).toEqual(['Order #1002 VIP', 'Order #1001']);
   });
 
-  it('moves an order to its bot, and back to PENDING when the bot is removed', () => {
-    click('New Normal Order', 'New Normal Order', '+ Bot');
-    expect(ordersIn('BOTS')).toEqual(['Order #1001']);
-    expect(ordersIn('PENDING')).toEqual(['Order #1002']);
+  it('cooks each order for 10 seconds, then starts the next one', () => {
+    click('New Normal Order', 'New VIP Order', '+ Bot');
+    expect(ordersIn('BOTS')).toEqual(['Order #1002 VIP']);
 
-    click('- Bot');
-    expect(ordersIn('PENDING')).toEqual(['Order #1001', 'Order #1002']);
+    waitSeconds(9.9);
+    expect(ordersIn('COMPLETE')).toEqual([]);
+
+    waitSeconds(0.1);
+    expect(ordersIn('COMPLETE')).toEqual(['Order #1002 VIP']);
+    expect(ordersIn('BOTS')).toEqual(['Order #1001']);
+
+    waitSeconds(10);
+    expect(ordersIn('COMPLETE')).toEqual(['Order #1001', 'Order #1002 VIP']);
+    expect(screen.getByText('IDLE')).toBeTruthy();
   });
 
-  it('shows a bot with nothing to cook as IDLE', () => {
+  it('returns the order when its bot is removed, and cooks it from the start next time', () => {
+    click('New Normal Order', 'New Normal Order', '+ Bot');
+    waitSeconds(6);
+    click('- Bot');
+    expect(ordersIn('PENDING')).toEqual(['Order #1001', 'Order #1002']);
+
+    waitSeconds(10);
+    expect(ordersIn('COMPLETE')).toEqual([]);
+
     click('+ Bot');
-    expect(screen.getByText('IDLE')).toBeTruthy();
+    waitSeconds(9.9);
+    expect(ordersIn('COMPLETE')).toEqual([]);
+    waitSeconds(0.1);
+    expect(ordersIn('COMPLETE')).toEqual(['Order #1001']);
   });
 });

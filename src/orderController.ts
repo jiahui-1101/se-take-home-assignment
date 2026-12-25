@@ -1,7 +1,9 @@
 /**
  * All order and bot rules live here as pure functions: state in, new state out.
- * There is no React in this file, so every rule can be unit tested.
+ * There is no React and no timer in this file, so every rule can be unit tested.
  */
+
+export const COOKING_TIME_MS = 10_000;
 
 export type OrderType = 'NORMAL' | 'VIP';
 
@@ -10,10 +12,14 @@ export interface Order {
   type: OrderType;
 }
 
+export interface CompletedOrder extends Order {
+  completedAt: number;
+}
+
 export interface Bot {
   id: number;
-  /** The order the bot is cooking, or null when it is IDLE. */
-  cooking: Order | null;
+  /** What the bot is cooking, or null when it is IDLE. */
+  cooking: { order: Order; startedAt: number } | null;
 }
 
 export interface KitchenState {
@@ -21,6 +27,8 @@ export interface KitchenState {
   pending: Order[];
   /** Oldest bot first. */
   bots: Bot[];
+  /** Latest finished order first. */
+  completed: CompletedOrder[];
   nextOrderId: number;
   nextBotId: number;
 }
@@ -28,11 +36,16 @@ export interface KitchenState {
 export type Action =
   | { type: 'ADD_ORDER'; orderType: OrderType }
   | { type: 'ADD_BOT' }
-  | { type: 'REMOVE_BOT' };
+  | { type: 'REMOVE_BOT' }
+  | { type: 'COMPLETE_ORDER'; botId: number };
+
+/** Actions carry the time, so that the reducer never has to read the clock. */
+export type TimedAction = Action & { now: number };
 
 export const initialState: KitchenState = {
   pending: [],
   bots: [],
+  completed: [],
   nextOrderId: 1001,
   nextBotId: 1,
 };
@@ -40,11 +53,11 @@ export const initialState: KitchenState = {
 /** Lower number is cooked first. */
 const PRIORITY: Record<OrderType, number> = { VIP: 0, NORMAL: 1 };
 
-export function reducer(state: KitchenState, action: Action): KitchenState {
-  return assignOrdersToIdleBots(applyAction(state, action));
+export function reducer(state: KitchenState, action: TimedAction): KitchenState {
+  return assignOrdersToIdleBots(applyAction(state, action), action.now);
 }
 
-function applyAction(state: KitchenState, action: Action): KitchenState {
+function applyAction(state: KitchenState, action: TimedAction): KitchenState {
   switch (action.type) {
     case 'ADD_ORDER': {
       const order: Order = { id: state.nextOrderId, type: action.orderType };
@@ -69,8 +82,18 @@ function applyAction(state: KitchenState, action: Action): KitchenState {
         ...state,
         bots: state.bots.slice(0, -1),
         pending: newestBot.cooking
-          ? addToPending(state.pending, newestBot.cooking)
+          ? addToPending(state.pending, newestBot.cooking.order)
           : state.pending,
+      };
+    }
+
+    case 'COMPLETE_ORDER': {
+      const bot = state.bots.find((b) => b.id === action.botId);
+      if (!bot?.cooking) return state;
+      return {
+        ...state,
+        bots: state.bots.map((b) => (b === bot ? { ...b, cooking: null } : b)),
+        completed: [{ ...bot.cooking.order, completedAt: action.now }, ...state.completed],
       };
     }
   }
@@ -88,10 +111,12 @@ function addToPending(pending: Order[], order: Order): Order[] {
 }
 
 /** Runs after every action, so a bot is never idle while an order is waiting. */
-function assignOrdersToIdleBots(state: KitchenState): KitchenState {
+function assignOrdersToIdleBots(state: KitchenState, now: number): KitchenState {
   const pending = [...state.pending];
-  const bots = state.bots.map((bot) =>
-    bot.cooking ? bot : { ...bot, cooking: pending.shift() ?? null },
-  );
+  const bots = state.bots.map((bot) => {
+    if (bot.cooking) return bot;
+    const order = pending.shift();
+    return order ? { ...bot, cooking: { order, startedAt: now } } : bot;
+  });
   return { ...state, pending, bots };
 }
